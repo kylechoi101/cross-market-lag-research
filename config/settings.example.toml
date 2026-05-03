@@ -1,0 +1,53 @@
+[storage]
+database_path = "data/lag.duckdb"
+parquet_dir = "data/parquet"
+
+[data]
+provider = "yfinance"
+daily_provider = "gurufocus"
+research_price_mode = "intraday"
+daily_history_period = "max"
+history_period = "60d"
+intraday_interval = "5m"
+prepost = false
+guru_focus_api_key_env = "GURUFOCUS_API_KEY"
+guru_focus_start_date = "2024-01-01"
+guru_focus_end_date = ""
+eodhd_api_key_env = "EODHD_API_KEY"
+polygon_api_key_env = "POLYGON_API_KEY"
+max_live_bar_age_minutes = 10
+
+[validation]
+walk_forward_splits = 5
+test_size = 20
+purge = 2
+embargo = 1
+fdr_alpha = 0.05
+
+[costs]
+base_cost_bps = 10
+stress_bps = [25, 50, 100]
+spread_double = true
+volume_haircut = 0.5
+
+[sizing]
+account_equity = 100000
+k_fraction = 0.20
+z_score = 1.0
+max_account_risk_fraction = 0.005
+max_etf_notional_fraction = 0.04
+leveraged_etf_fraction_multiplier = 0.3333333333
+
+[alerts]
+channel = "telegram"
+dry_run = true
+token_env = "TELEGRAM_BOT_TOKEN"
+chat_id_env = "TELEGRAM_CHAT_ID"
+
+[strategy]
+signal_name = "mean_us_indices"
+entry_threshold = 0.005
+exit_threshold = 0.0
+max_holding_events = 3
+drawdown_stop_pct = 0.03
+stop_loss_pct = 0.01

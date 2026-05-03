@@ -1,0 +1,18 @@
+[host]
+market = "US"
+timezone = "America/New_York"
+event_time_et = "15:50"
+
+[host.symbols]
+indices = ["^IXIC", "^GSPC", "^DJI"]
+volatility = ["^VIX"]
+index_etfs = ["QQQ", "SPY", "DIA"]
+sectors = ["XLK", "XLF", "XLE", "XLI", "XLV", "XLY", "XLP", "XLC", "XLU", "XLRE", "XLB"]
+
+[[markets]]
+name = "Korea"
+timezone = "Asia/Seoul"
+foreign_symbol = "^KS11"
+proxies = ["KORU", "EWY"]
+leveraged_proxies = ["KORU"]
+fx_proxy = "KRW=X"

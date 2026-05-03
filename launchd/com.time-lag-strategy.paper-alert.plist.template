@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.time-lag-strategy.paper-alert</string>
+  <key>WorkingDirectory</key>
+  <string>/Users/kylechoi/time_lag_strategy</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/kylechoi/time_lag_strategy/.venv/bin/lag-pipeline</string>
+    <string>run</string>
+    <string>--universe</string>
+    <string>/Users/kylechoi/time_lag_strategy/config/universe.korea-anchor.toml</string>
+    <string>--settings</string>
+    <string>/Users/kylechoi/time_lag_strategy/config/settings.example.toml</string>
+  </array>
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>12</integer>
+    <key>Minute</key>
+    <integer>50</integer>
+  </dict>
+  <key>StandardOutPath</key>
+  <string>/Users/kylechoi/time_lag_strategy/data/logs/paper-alert.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/kylechoi/time_lag_strategy/data/logs/paper-alert.err.log</string>
+</dict>
+</plist>

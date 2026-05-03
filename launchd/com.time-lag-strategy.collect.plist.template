@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.time-lag-strategy.collect</string>
+  <key>WorkingDirectory</key>
+  <string>/Users/kylechoi/time_lag_strategy</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/kylechoi/time_lag_strategy/.venv/bin/lag-data</string>
+    <string>collect-live</string>
+    <string>--symbols</string>
+    <string>QQQ</string>
+    <string>SPY</string>
+    <string>DIA</string>
+    <string>^VIX</string>
+    <string>XLK</string>
+    <string>XLF</string>
+    <string>XLE</string>
+    <string>XLI</string>
+    <string>XLV</string>
+    <string>XLY</string>
+    <string>XLP</string>
+    <string>XLC</string>
+    <string>XLU</string>
+    <string>XLRE</string>
+    <string>XLB</string>
+    <string>KORU</string>
+    <string>EWY</string>
+    <string>KRW=X</string>
+  </array>
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>12</integer>
+    <key>Minute</key>
+    <integer>45</integer>
+  </dict>
+  <key>StandardOutPath</key>
+  <string>/Users/kylechoi/time_lag_strategy/data/logs/collect.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/kylechoi/time_lag_strategy/data/logs/collect.err.log</string>
+</dict>
+</plist>

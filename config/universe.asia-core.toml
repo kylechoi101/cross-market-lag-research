@@ -1,0 +1,50 @@
+[host]
+market = "US"
+timezone = "America/New_York"
+event_time_et = "15:50"
+
+[host.symbols]
+indices = ["^IXIC", "^GSPC", "^DJI"]
+volatility = ["^VIX"]
+index_etfs = ["QQQ", "SPY", "DIA"]
+sectors = ["XLK", "XLF", "XLE", "XLI", "XLV", "XLY", "XLP", "XLC", "XLU", "XLRE", "XLB"]
+
+[[markets]]
+name = "Korea"
+timezone = "Asia/Seoul"
+foreign_symbol = "^KS11"
+proxies = ["EWY", "FLKR", "KORU"]
+leveraged_proxies = ["KORU"]
+fx_proxy = "KRW=X"
+
+[[markets]]
+name = "Taiwan"
+timezone = "Asia/Taipei"
+foreign_symbol = "^TWII"
+proxies = ["EWT"]
+leveraged_proxies = []
+fx_proxy = "TWD=X"
+
+[[markets]]
+name = "Japan"
+timezone = "Asia/Tokyo"
+foreign_symbol = "^N225"
+proxies = ["EWJ", "DXJ"]
+leveraged_proxies = []
+fx_proxy = "JPY=X"
+
+[[markets]]
+name = "ChinaHK"
+timezone = "Asia/Hong_Kong"
+foreign_symbol = "^HSI"
+proxies = ["FXI", "EWH", "ASHR"]
+leveraged_proxies = []
+fx_proxy = "CNH=X"
+
+[[markets]]
+name = "India"
+timezone = "Asia/Kolkata"
+foreign_symbol = "^NSEI"
+proxies = ["INDA", "EPI"]
+leveraged_proxies = []
+fx_proxy = "INR=X"
