@@ -4,6 +4,7 @@ import argparse
 import json
 from bisect import bisect_right
 from dataclasses import dataclass
+from datetime import timedelta
 from pathlib import Path
 
 import numpy as np
@@ -53,6 +54,11 @@ def main() -> None:
     parser.add_argument("--window", type=int, default=504)
     parser.add_argument("--step", type=int, default=21)
     parser.add_argument("--output", default="docs/signed_coupling_candidates.md")
+    parser.add_argument(
+        "--include-weekend-gaps",
+        action="store_true",
+        help="Include Friday/weekend and holiday-gap labels instead of clean overnight labels only.",
+    )
     args = parser.parse_args()
 
     universe = load_universe(args.universe)
@@ -68,6 +74,7 @@ def main() -> None:
         us_symbols=universe.us_feature_symbols,
         window=args.window,
         step=args.step,
+        clean_overnight=not args.include_weekend_gaps,
     )
     output = render_markdown(
         universe_path=args.universe,
@@ -76,6 +83,7 @@ def main() -> None:
         window=args.window,
         step=args.step,
         analyses=analyses,
+        clean_overnight=not args.include_weekend_gaps,
     )
 
     output_path = Path(args.output)
@@ -172,6 +180,33 @@ def build_pair_frame(
     return pd.DataFrame(records).sort_values("event_date").reset_index(drop=True)
 
 
+def apply_clean_overnight_filter(frame: pd.DataFrame) -> pd.DataFrame:
+    """Keep only Mon-Thu US events with next-calendar-day Tue-Fri targets."""
+    if frame.empty:
+        return frame.copy()
+    required = {"event_date", "foreign_target_date", "proxy_target_date"}
+    missing = required - set(frame.columns)
+    if missing:
+        raise ValueError(f"clean overnight filter missing columns: {sorted(missing)}")
+
+    out = frame.copy()
+    event_dates = pd.to_datetime(out["event_date"]).dt.date
+    foreign_dates = pd.to_datetime(out["foreign_target_date"]).dt.date
+    proxy_dates = pd.to_datetime(out["proxy_target_date"]).dt.date
+    next_calendar_dates = event_dates.map(lambda item: item + timedelta(days=1))
+    event_weekdays = pd.to_datetime(event_dates).dt.weekday
+    foreign_weekdays = pd.to_datetime(foreign_dates).dt.weekday
+    proxy_weekdays = pd.to_datetime(proxy_dates).dt.weekday
+    mask = (
+        event_weekdays.between(0, 3)
+        & foreign_weekdays.between(1, 4)
+        & proxy_weekdays.between(1, 4)
+        & (foreign_dates == next_calendar_dates)
+        & (proxy_dates == next_calendar_dates)
+    )
+    return out[mask].reset_index(drop=True)
+
+
 def scan_universe(
     *,
     daily_prices: pd.DataFrame,
@@ -179,6 +214,7 @@ def scan_universe(
     us_symbols: list[str],
     window: int,
     step: int,
+    clean_overnight: bool = True,
 ) -> list[PairAnalysis]:
     causes = ["us_basket", *us_symbols]
     analyses: list[PairAnalysis] = []
@@ -192,6 +228,8 @@ def scan_universe(
                     proxy_symbol=proxy_symbol,
                     us_symbols=us_symbols,
                 )
+                if clean_overnight:
+                    frame = apply_clean_overnight_filter(frame)
                 if frame.empty:
                     continue
                 analyses.append(
@@ -387,6 +425,7 @@ def render_markdown(
     window: int,
     step: int,
     analyses: list[PairAnalysis],
+    clean_overnight: bool,
 ) -> str:
     ranked = sorted(
         analyses,
@@ -411,6 +450,7 @@ def render_markdown(
         f"- Daily data: `{daily_path}`",
         f"- Rolling window: {window} trading days",
         f"- Step: {step} trading days",
+        f"- Clean overnight filter: {'on' if clean_overnight else 'off'}",
         f"- Candidate analyses: {len(analyses)}",
         "",
         "## Bottom Line",

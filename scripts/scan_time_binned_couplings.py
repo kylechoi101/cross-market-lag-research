@@ -12,6 +12,7 @@ import statsmodels.api as sm
 try:
     from scripts.scan_signed_couplings import (
         WindowResult,
+        apply_clean_overnight_filter,
         build_pair_frame,
         signed_hac,
         window_dict,
@@ -19,6 +20,7 @@ try:
 except ModuleNotFoundError:
     from scan_signed_couplings import (  # type: ignore[no-redef]
         WindowResult,
+        apply_clean_overnight_filter,
         build_pair_frame,
         signed_hac,
         window_dict,
@@ -85,6 +87,11 @@ def main() -> None:
     parser.add_argument("--focus-start", default="2019-01-01")
     parser.add_argument("--focus-end", default="2022-12-31")
     parser.add_argument("--output", default="docs/time_binned_coupling_report.md")
+    parser.add_argument(
+        "--include-weekend-gaps",
+        action="store_true",
+        help="Include Friday/weekend and holiday-gap labels instead of clean overnight labels only.",
+    )
     args = parser.parse_args()
 
     universe = load_universe(args.universe)
@@ -102,6 +109,7 @@ def main() -> None:
         us_symbols=universe.us_feature_symbols,
         focus_start=focus_start,
         focus_end=focus_end,
+        clean_overnight=not args.include_weekend_gaps,
     )
     markdown = render_markdown(
         universe_path=args.universe,
@@ -110,6 +118,7 @@ def main() -> None:
         focus_start=focus_start,
         focus_end=focus_end,
         analyses=analyses,
+        clean_overnight=not args.include_weekend_gaps,
     )
     output_path = Path(args.output)
     output_path.parent.mkdir(parents=True, exist_ok=True)
@@ -243,6 +252,7 @@ def scan_universe(
     us_symbols: list[str],
     focus_start: object,
     focus_end: object,
+    clean_overnight: bool = True,
 ) -> list[TimeBinnedPairAnalysis]:
     causes = ["us_basket", *us_symbols]
     analyses: list[TimeBinnedPairAnalysis] = []
@@ -256,6 +266,8 @@ def scan_universe(
                     proxy_symbol=proxy_symbol,
                     us_symbols=us_symbols,
                 )
+                if clean_overnight:
+                    frame = apply_clean_overnight_filter(frame)
                 if frame.empty:
                     continue
                 analyses.append(
@@ -357,6 +369,7 @@ def render_markdown(
     focus_start: object,
     focus_end: object,
     analyses: list[TimeBinnedPairAnalysis],
+    clean_overnight: bool,
 ) -> str:
     ranked = sorted(analyses, key=lambda item: item.regime_score, reverse=True)
     lines = [
@@ -368,6 +381,7 @@ def render_markdown(
         f"- Settings: `{settings_path}`",
         f"- Daily data: `{daily_path}`",
         f"- Focus period: {focus_start} to {focus_end}",
+        f"- Clean overnight filter: {'on' if clean_overnight else 'off'}",
         f"- Candidate analyses: {len(analyses)}",
         "",
         "## Bottom Line",

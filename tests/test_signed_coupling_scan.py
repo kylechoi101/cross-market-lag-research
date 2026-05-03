@@ -2,6 +2,7 @@ import pandas as pd
 
 from scripts.scan_signed_couplings import (
     WindowResult,
+    apply_clean_overnight_filter,
     build_pair_frame,
     classify_direction,
     longest_streak,
@@ -107,3 +108,44 @@ def test_build_pair_frame_aligns_us_t0_to_next_foreign_session_and_proxy_next_cl
     assert frame.iloc[0]["foreign_return_t_plus_1"] == round((1040 / 1010) - 1.0, 12)
     assert frame.iloc[0]["proxy_target_date"] == pd.Timestamp("2026-01-06").date()
     assert frame.iloc[0]["proxy_return_t_plus_1"] == round((52 / 51) - 1.0, 12)
+
+
+def test_apply_clean_overnight_filter_excludes_weekends_and_holiday_gaps():
+    frame = pd.DataFrame(
+        [
+            {
+                "event_date": pd.Timestamp("2026-01-05").date(),  # Monday
+                "foreign_target_date": pd.Timestamp("2026-01-06").date(),
+                "proxy_target_date": pd.Timestamp("2026-01-06").date(),
+                "cause_return": 1.0,
+            },
+            {
+                "event_date": pd.Timestamp("2026-01-08").date(),  # Thursday
+                "foreign_target_date": pd.Timestamp("2026-01-09").date(),
+                "proxy_target_date": pd.Timestamp("2026-01-09").date(),
+                "cause_return": 2.0,
+            },
+            {
+                "event_date": pd.Timestamp("2026-01-09").date(),  # Friday
+                "foreign_target_date": pd.Timestamp("2026-01-12").date(),
+                "proxy_target_date": pd.Timestamp("2026-01-12").date(),
+                "cause_return": 3.0,
+            },
+            {
+                "event_date": pd.Timestamp("2026-01-05").date(),
+                "foreign_target_date": pd.Timestamp("2026-01-07").date(),
+                "proxy_target_date": pd.Timestamp("2026-01-06").date(),
+                "cause_return": 4.0,
+            },
+            {
+                "event_date": pd.Timestamp("2026-01-05").date(),
+                "foreign_target_date": pd.Timestamp("2026-01-06").date(),
+                "proxy_target_date": pd.Timestamp("2026-01-07").date(),
+                "cause_return": 5.0,
+            },
+        ]
+    )
+
+    filtered = apply_clean_overnight_filter(frame)
+
+    assert filtered["cause_return"].tolist() == [1.0, 2.0]

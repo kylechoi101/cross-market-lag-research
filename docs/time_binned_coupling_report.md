@@ -6,11 +6,12 @@ Question: was 2019-2022 a real signed coupling regime, and could it have been de
 - Settings: `config/settings.daily-research.toml`
 - Daily data: `data/daily_research_parquet/daily_prices.parquet`
 - Focus period: 2019-01-01 to 2022-12-31
+- Clean overnight filter: on
 - Candidate analyses: 44
 
 ## Bottom Line
 
-- 2019-2022 foreign/proxy signed agreements: 3
+- 2019-2022 foreign/proxy signed agreements: 4
 - 2019-2021 detect then 2022 confirm agreements: 0
 - A high score is research priority only; current promotion still needs recent signed foreign/proxy agreement.
 
@@ -18,50 +19,50 @@ Question: was 2019-2022 a real signed coupling regime, and could it have been de
 
 | Rank | Market | Proxy | Cause | Score | Foreign 2019-2022 | Proxy 2019-2022 | Foreign Interaction | Proxy Interaction | Detect/Test | Risk |
 |---:|---|---|---|---:|---|---|---|---|---|---|
-| 1 | Korea | EWY | us_basket | 6.00 | negative (b=-0.1256, ic=-0.126, p=0.00601, n=1008) | negative (b=-0.1825, ic=-0.104, p=0.0473, n=1008) | none (delta=-0.0005, p=0.992, focus n=1008) | none (delta=-0.0965, p=0.35, focus n=1008) | F negative->none; P negative->none; agree=False |  |
-| 2 | Korea | EWY | SPY | 6.00 | negative (b=-0.1258, ic=-0.122, p=0.00837, n=1008) | negative (b=-0.1849, ic=-0.101, p=0.0384, n=1008) | none (delta=0.0109, p=0.845, focus n=1008) | none (delta=-0.0444, p=0.667, focus n=1008) | F negative->none; P negative->none; agree=False |  |
-| 3 | Korea | KORU | SPY | 6.00 | negative (b=-0.1258, ic=-0.122, p=0.00837, n=1008) | negative (b=-0.4881, ic=-0.093, p=0.0388, n=1008) | none (delta=-0.0646, p=0.301, focus n=1008) | none (delta=-0.0393, p=0.894, focus n=1008) | F negative->none; P negative->none; agree=False |  |
-| 4 | Taiwan | EWT | DIA | 3.50 | positive (b=0.1413, ic=0.147, p=6.46e-05, n=1008) | negative (b=-0.1829, ic=-0.120, p=0.0261, n=1008) | positive (delta=0.2190, p=8.77e-07, focus n=1008) | none (delta=-0.0028, p=0.977, focus n=1008) | F positive->positive; P negative->none; agree=False |  |
-| 5 | Taiwan | EWT | us_basket | 2.75 | positive (b=0.1284, ic=0.145, p=3.4e-05, n=1008) | negative (b=-0.1500, ic=-0.107, p=0.0304, n=1008) | positive (delta=0.1950, p=6.67e-07, focus n=1008) | none (delta=-0.0176, p=0.826, focus n=1008) | F none->positive; P negative->none; agree=False |  |
-| 6 | Taiwan | EWT | SPY | 2.75 | positive (b=0.1342, ic=0.146, p=2.87e-05, n=1008) | negative (b=-0.1555, ic=-0.106, p=0.023, n=1008) | positive (delta=0.2034, p=8.45e-07, focus n=1008) | none (delta=0.0166, p=0.837, focus n=1008) | F none->positive; P negative->none; agree=False |  |
-| 7 | Taiwan | EWT | QQQ | 1.75 | positive (b=0.0919, ic=0.128, p=0.000222, n=1008) | none (b=-0.0984, ic=-0.087, p=0.061, n=1008) | positive (delta=0.1349, p=8.89e-06, focus n=1008) | none (delta=-0.0400, p=0.506, focus n=1008) | F none->positive; P negative->none; agree=False |  |
-| 8 | Japan | DXJ | us_basket | 1.75 | none (b=0.0714, ic=0.084, p=0.0978, n=1008) | negative (b=-0.1627, ic=-0.121, p=0.0132, n=1008) | negative (delta=-0.2169, p=0.00065, focus n=1008) | none (delta=-0.1112, p=0.185, focus n=1008) | F none->positive; P negative->none; agree=False |  |
-| 9 | Japan | DXJ | QQQ | 1.75 | none (b=0.0522, ic=0.076, p=0.0795, n=1008) | negative (b=-0.1164, ic=-0.107, p=0.0169, n=1008) | negative (delta=-0.1784, p=0.00015, focus n=1008) | none (delta=-0.0701, p=0.266, focus n=1008) | F none->positive; P negative->none; agree=False |  |
-| 10 | Japan | DXJ | SPY | 1.75 | none (b=0.0741, ic=0.084, p=0.0997, n=1008) | negative (b=-0.1597, ic=-0.114, p=0.0126, n=1008) | negative (delta=-0.2155, p=0.00104, focus n=1008) | none (delta=-0.0953, p=0.254, focus n=1008) | F none->positive; P negative->none; agree=False |  |
-| 11 | Japan | DXJ | DIA | 1.75 | none (b=0.0772, ic=0.084, p=0.154, n=1008) | negative (b=-0.1905, ic=-0.130, p=0.0197, n=1008) | negative (delta=-0.2203, p=0.00343, focus n=1008) | none (delta=-0.1600, p=0.112, focus n=1008) | F none->positive; P negative->none; agree=False |  |
-| 12 | Korea | EWY | QQQ | 1.00 | negative (b=-0.1091, ic=-0.136, p=0.00386, n=1008) | none (b=-0.1351, ic=-0.095, p=0.0551, n=1008) | none (delta=-0.0353, p=0.397, focus n=1008) | none (delta=-0.1307, p=0.0931, focus n=1008) | F negative->none; P negative->none; agree=False |  |
-| 13 | Korea | EWY | DIA | 1.00 | negative (b=-0.1095, ic=-0.102, p=0.026, n=1008) | none (b=-0.1993, ic=-0.104, p=0.0698, n=1008) | none (delta=0.0450, p=0.442, focus n=1008) | none (delta=-0.0328, p=0.789, focus n=1008) | F negative->none; P none->none; agree=False |  |
-| 14 | Korea | FLKR | us_basket | 1.00 | negative (b=-0.1256, ic=-0.126, p=0.00601, n=1008) | none (b=-0.1236, ic=-0.074, p=0.136, n=1008) | none (delta=-0.0876, p=0.199, focus n=1008) | none (delta=0.0273, p=0.811, focus n=1008) | F negative->none; P none->none; agree=False |  |
-| 15 | Korea | FLKR | QQQ | 1.00 | negative (b=-0.1091, ic=-0.136, p=0.00386, n=1008) | none (b=-0.0888, ic=-0.065, p=0.151, n=1008) | none (delta=-0.0694, p=0.199, focus n=1008) | none (delta=0.0375, p=0.662, focus n=1008) | F negative->none; P negative->none; agree=False |  |
-| 16 | Korea | FLKR | SPY | 1.00 | negative (b=-0.1258, ic=-0.122, p=0.00837, n=1008) | none (b=-0.1289, ic=-0.074, p=0.122, n=1008) | none (delta=-0.0937, p=0.188, focus n=1008) | none (delta=0.0355, p=0.762, focus n=1008) | F negative->none; P none->none; agree=False |  |
-| 17 | Korea | FLKR | DIA | 1.00 | negative (b=-0.1095, ic=-0.102, p=0.026, n=1008) | none (b=-0.1359, ic=-0.075, p=0.173, n=1008) | none (delta=-0.0824, p=0.261, focus n=1008) | none (delta=-0.0104, p=0.938, focus n=1008) | F negative->none; P none->none; agree=False |  |
-| 18 | Korea | KORU | us_basket | 1.00 | negative (b=-0.1256, ic=-0.126, p=0.00601, n=1008) | none (b=-0.4414, ic=-0.087, p=0.0516, n=1008) | none (delta=-0.0642, p=0.279, focus n=1008) | none (delta=-0.0248, p=0.93, focus n=1008) | F negative->none; P negative->none; agree=False |  |
-| 19 | Korea | KORU | QQQ | 1.00 | negative (b=-0.1091, ic=-0.136, p=0.00386, n=1008) | none (b=-0.3111, ic=-0.076, p=0.0687, n=1008) | none (delta=-0.0579, p=0.221, focus n=1008) | none (delta=0.0054, p=0.98, focus n=1008) | F negative->none; P negative->none; agree=False |  |
-| 20 | Korea | KORU | DIA | 1.00 | negative (b=-0.1095, ic=-0.102, p=0.026, n=1008) | none (b=-0.4657, ic=-0.085, p=0.0815, n=1008) | none (delta=-0.0524, p=0.411, focus n=1008) | none (delta=-0.0568, p=0.863, focus n=1008) | F negative->none; P none->none; agree=False |  |
-| 21 | ChinaHK | FXI | SPY | 1.00 | none (b=-0.0418, ic=-0.038, p=0.337, n=1008) | negative (b=-0.1664, ic=-0.083, p=0.0447, n=1008) | none (delta=0.0496, p=0.374, focus n=1008) | none (delta=0.1483, p=0.159, focus n=1008) | F none->none; P negative->none; agree=False |  |
-| 22 | ChinaHK | FXI | DIA | 1.00 | none (b=-0.0420, ic=-0.037, p=0.37, n=1008) | negative (b=-0.2130, ic=-0.102, p=0.0218, n=1008) | none (delta=0.0666, p=0.262, focus n=1008) | none (delta=0.1196, p=0.3, focus n=1008) | F none->none; P negative->none; agree=False |  |
-| 23 | ChinaHK | ASHR | us_basket | 1.00 | none (b=-0.0427, ic=-0.040, p=0.313, n=1008) | negative (b=-0.1446, ic=-0.088, p=0.0409, n=1008) | none (delta=0.0112, p=0.837, focus n=1008) | none (delta=-0.0709, p=0.462, focus n=1008) | F none->none; P negative->none; agree=False |  |
-| 24 | ChinaHK | ASHR | SPY | 1.00 | none (b=-0.0418, ic=-0.038, p=0.337, n=1008) | negative (b=-0.1451, ic=-0.085, p=0.0368, n=1008) | none (delta=0.0153, p=0.787, focus n=1008) | none (delta=-0.0699, p=0.469, focus n=1008) | F none->none; P negative->none; agree=False |  |
-| 25 | ChinaHK | ASHR | DIA | 1.00 | none (b=-0.0420, ic=-0.037, p=0.37, n=1008) | negative (b=-0.2037, ic=-0.114, p=0.0114, n=1008) | none (delta=0.0158, p=0.794, focus n=1008) | none (delta=-0.1235, p=0.251, focus n=1008) | F none->none; P negative->none; agree=False |  |
-| 26 | Japan | EWJ | us_basket | 0.75 | none (b=0.0714, ic=0.084, p=0.0978, n=1008) | none (b=-0.0753, ic=-0.065, p=0.136, n=1008) | negative (delta=-0.1387, p=0.00654, focus n=1008) | none (delta=0.0285, p=0.624, focus n=1008) | F none->positive; P none->none; agree=False |  |
-| 27 | Japan | EWJ | QQQ | 0.75 | none (b=0.0522, ic=0.076, p=0.0795, n=1008) | none (b=-0.0498, ic=-0.053, p=0.194, n=1008) | negative (delta=-0.0796, p=0.0235, focus n=1008) | none (delta=0.0034, p=0.938, focus n=1008) | F none->positive; P negative->none; agree=False |  |
-| 28 | Japan | EWJ | SPY | 0.75 | none (b=0.0741, ic=0.084, p=0.0997, n=1008) | none (b=-0.0735, ic=-0.061, p=0.141, n=1008) | negative (delta=-0.1573, p=0.00382, focus n=1008) | none (delta=0.0491, p=0.407, focus n=1008) | F none->positive; P none->none; agree=False |  |
-| 29 | Japan | EWJ | DIA | 0.75 | none (b=0.0772, ic=0.084, p=0.154, n=1008) | none (b=-0.0960, ic=-0.076, p=0.122, n=1008) | negative (delta=-0.1341, p=0.0382, focus n=1008) | none (delta=0.0498, p=0.489, focus n=1008) | F none->positive; P none->none; agree=False |  |
-| 30 | India | EPI | us_basket | 0.75 | none (b=-0.0199, ic=-0.019, p=0.759, n=1008) | none (b=-0.1488, ic=-0.095, p=0.153, n=1008) | negative (delta=-0.2187, p=0.00309, focus n=1008) | none (delta=0.0596, p=0.608, focus n=1008) | F none->none; P none->none; agree=False | alignment |
-| 31 | India | EPI | QQQ | 0.75 | none (b=-0.0198, ic=-0.023, p=0.634, n=1008) | none (b=-0.1155, ic=-0.091, p=0.126, n=1008) | negative (delta=-0.1932, p=0.000108, focus n=1008) | none (delta=0.0057, p=0.948, focus n=1008) | F none->none; P none->none; agree=False | alignment |
-| 32 | India | EPI | SPY | 0.75 | none (b=-0.0265, ic=-0.024, p=0.698, n=1008) | none (b=-0.1439, ic=-0.088, p=0.167, n=1008) | negative (delta=-0.2126, p=0.00597, focus n=1008) | none (delta=0.0993, p=0.395, focus n=1008) | F none->none; P none->none; agree=False | alignment |
-| 33 | India | EPI | DIA | 0.75 | none (b=-0.0058, ic=-0.005, p=0.946, n=1008) | none (b=-0.1604, ic=-0.094, p=0.202, n=1008) | negative (delta=-0.2056, p=0.0308, focus n=1008) | none (delta=0.0863, p=0.531, focus n=1008) | F none->none; P none->none; agree=False | alignment |
-| 34 | ChinaHK | FXI | us_basket | 0.00 | none (b=-0.0427, ic=-0.040, p=0.313, n=1008) | none (b=-0.1625, ic=-0.084, p=0.0524, n=1008) | none (delta=0.0392, p=0.467, focus n=1008) | none (delta=0.1236, p=0.24, focus n=1008) | F none->none; P negative->none; agree=False |  |
-| 35 | ChinaHK | FXI | QQQ | 0.00 | none (b=-0.0350, ic=-0.041, p=0.294, n=1008) | none (b=-0.0995, ic=-0.064, p=0.136, n=1008) | none (delta=0.0081, p=0.848, focus n=1008) | none (delta=0.0847, p=0.315, focus n=1008) | F none->none; P negative->none; agree=False |  |
-| 36 | ChinaHK | EWH | us_basket | 0.00 | none (b=-0.0427, ic=-0.040, p=0.313, n=1008) | none (b=-0.1177, ic=-0.087, p=0.0783, n=1008) | none (delta=-0.0717, p=0.14, focus n=1008) | none (delta=0.0385, p=0.624, focus n=1008) | F none->none; P none->none; agree=False |  |
-| 37 | ChinaHK | EWH | QQQ | 0.00 | none (b=-0.0350, ic=-0.041, p=0.294, n=1008) | none (b=-0.0876, ic=-0.080, p=0.0896, n=1008) | none (delta=-0.0536, p=0.137, focus n=1008) | none (delta=-0.0205, p=0.716, focus n=1008) | F none->none; P negative->none; agree=False |  |
-| 38 | ChinaHK | EWH | SPY | 0.00 | none (b=-0.0418, ic=-0.038, p=0.337, n=1008) | none (b=-0.1128, ic=-0.080, p=0.0822, n=1008) | none (delta=-0.0555, p=0.282, focus n=1008) | none (delta=0.0794, p=0.316, focus n=1008) | F none->none; P none->none; agree=False |  |
-| 39 | ChinaHK | EWH | DIA | 0.00 | none (b=-0.0420, ic=-0.037, p=0.37, n=1008) | none (b=-0.1346, ic=-0.091, p=0.0882, n=1008) | none (delta=-0.0174, p=0.746, focus n=1008) | none (delta=0.0515, p=0.562, focus n=1008) | F none->none; P none->none; agree=False |  |
-| 40 | ChinaHK | ASHR | QQQ | 0.00 | none (b=-0.0350, ic=-0.041, p=0.294, n=1008) | none (b=-0.0825, ic=-0.062, p=0.135, n=1008) | none (delta=0.0039, p=0.927, focus n=1008) | none (delta=-0.0281, p=0.708, focus n=1008) | F none->none; P negative->none; agree=False |  |
-| 41 | India | INDA | us_basket | 0.00 | none (b=-0.0199, ic=-0.019, p=0.759, n=1008) | none (b=-0.1682, ic=-0.100, p=0.169, n=1008) | none (delta=-0.0439, p=0.522, focus n=1008) | none (delta=-0.0603, p=0.639, focus n=1008) | F none->none; P none->none; agree=False | alignment |
-| 42 | India | INDA | QQQ | 0.00 | none (b=-0.0198, ic=-0.023, p=0.634, n=1008) | none (b=-0.1259, ic=-0.093, p=0.155, n=1008) | none (delta=-0.0437, p=0.329, focus n=1008) | none (delta=-0.0614, p=0.513, focus n=1008) | F none->none; P none->none; agree=False | alignment |
-| 43 | India | INDA | SPY | 0.00 | none (b=-0.0265, ic=-0.024, p=0.698, n=1008) | none (b=-0.1631, ic=-0.093, p=0.176, n=1008) | none (delta=-0.0472, p=0.513, focus n=1008) | none (delta=-0.0397, p=0.755, focus n=1008) | F none->none; P none->none; agree=False | alignment |
-| 44 | India | INDA | DIA | 0.00 | none (b=-0.0058, ic=-0.005, p=0.946, n=1008) | none (b=-0.1893, ic=-0.104, p=0.204, n=1008) | none (delta=-0.0247, p=0.783, focus n=1008) | none (delta=-0.0590, p=0.705, focus n=1008) | F none->none; P none->none; agree=False | alignment |
+| 1 | Korea | EWY | us_basket | 6.00 | negative (b=-0.1425, ic=-0.141, p=0.00746, n=756) | negative (b=-0.1845, ic=-0.108, p=0.0427, n=756) | none (delta=0.0381, p=0.538, focus n=756) | none (delta=-0.0201, p=0.85, focus n=756) | F negative->none; P negative->none; agree=False |  |
+| 2 | Korea | EWY | QQQ | 6.00 | negative (b=-0.1223, ic=-0.150, p=0.00737, n=756) | negative (b=-0.1426, ic=-0.104, p=0.0444, n=756) | none (delta=-0.0182, p=0.716, focus n=756) | none (delta=-0.0935, p=0.247, focus n=756) | F negative->none; P negative->none; agree=False |  |
+| 3 | Korea | EWY | SPY | 6.00 | negative (b=-0.1513, ic=-0.143, p=0.00764, n=756) | negative (b=-0.1920, ic=-0.108, p=0.0372, n=756) | none (delta=0.0499, p=0.456, focus n=756) | none (delta=0.0387, p=0.726, focus n=756) | F negative->none; P negative->none; agree=False |  |
+| 4 | Korea | KORU | SPY | 6.00 | negative (b=-0.1513, ic=-0.143, p=0.00764, n=756) | negative (b=-0.5408, ic=-0.103, p=0.0415, n=756) | none (delta=-0.0928, p=0.218, focus n=756) | none (delta=-0.0380, p=0.91, focus n=756) | F negative->none; P negative->none; agree=False |  |
+| 5 | Taiwan | EWT | DIA | 3.50 | positive (b=0.1263, ic=0.139, p=0.000673, n=745) | negative (b=-0.1802, ic=-0.122, p=0.0343, n=745) | positive (delta=0.2646, p=9.06e-08, focus n=745) | none (delta=0.0984, p=0.325, focus n=745) | F positive->positive; P none->none; agree=False |  |
+| 6 | Taiwan | EWT | us_basket | 2.75 | positive (b=0.1084, ic=0.128, p=0.00155, n=745) | negative (b=-0.1737, ic=-0.126, p=0.0174, n=745) | positive (delta=0.2206, p=7.06e-07, focus n=745) | none (delta=0.0401, p=0.643, focus n=745) | F none->positive; P negative->none; agree=False |  |
+| 7 | Taiwan | EWT | QQQ | 2.75 | positive (b=0.0742, ic=0.109, p=0.0085, n=745) | negative (b=-0.1267, ic=-0.115, p=0.0232, n=745) | positive (delta=0.1406, p=4.3e-05, focus n=745) | none (delta=-0.0207, p=0.751, focus n=745) | F none->positive; P negative->none; agree=False |  |
+| 8 | Taiwan | EWT | SPY | 2.75 | positive (b=0.1094, ic=0.123, p=0.0028, n=745) | negative (b=-0.1830, ic=-0.128, p=0.0128, n=745) | positive (delta=0.2323, p=1.5e-06, focus n=745) | none (delta=0.0817, p=0.356, focus n=745) | F none->positive; P negative->none; agree=False |  |
+| 9 | Japan | DXJ | us_basket | 1.75 | none (b=0.0954, ic=0.113, p=0.0549, n=751) | negative (b=-0.1402, ic=-0.108, p=0.0347, n=751) | negative (delta=-0.1853, p=0.0124, focus n=751) | none (delta=-0.0397, p=0.656, focus n=751) | F none->positive; P negative->none; agree=False |  |
+| 10 | Japan | DXJ | QQQ | 1.75 | none (b=0.0651, ic=0.095, p=0.0602, n=751) | negative (b=-0.1138, ic=-0.108, p=0.0271, n=751) | negative (delta=-0.1619, p=0.00279, focus n=751) | none (delta=-0.0260, p=0.704, focus n=751) | F none->positive; P negative->none; agree=False |  |
+| 11 | Japan | DXJ | SPY | 1.75 | none (b=0.0946, ic=0.108, p=0.0674, n=751) | negative (b=-0.1348, ic=-0.100, p=0.0373, n=751) | negative (delta=-0.1863, p=0.0151, focus n=751) | none (delta=-0.0216, p=0.81, focus n=751) | F none->positive; P negative->none; agree=False |  |
+| 12 | ChinaHK | FXI | SPY | 1.75 | none (b=-0.0794, ic=-0.071, p=0.118, n=762) | negative (b=-0.1902, ic=-0.097, p=0.0277, n=762) | none (delta=0.0494, p=0.423, focus n=762) | positive (delta=0.2282, p=0.0401, focus n=762) | F none->none; P negative->none; agree=False |  |
+| 13 | India | EPI | QQQ | 1.75 | none (b=-0.0279, ic=-0.034, p=0.496, n=754) | negative (b=-0.1607, ic=-0.132, p=0.0348, n=754) | negative (delta=-0.1926, p=0.000243, focus n=754) | none (delta=0.0002, p=0.998, focus n=754) | F none->none; P negative->none; agree=False | alignment |
+| 14 | Korea | EWY | DIA | 1.00 | negative (b=-0.1148, ic=-0.106, p=0.0301, n=756) | none (b=-0.1804, ic=-0.099, p=0.0877, n=756) | none (delta=0.1086, p=0.0991, focus n=756) | none (delta=0.0805, p=0.514, focus n=756) | F none->none; P none->none; agree=False |  |
+| 15 | Korea | FLKR | us_basket | 1.00 | negative (b=-0.1425, ic=-0.141, p=0.00746, n=756) | none (b=-0.1284, ic=-0.078, p=0.136, n=756) | none (delta=-0.1104, p=0.176, focus n=756) | none (delta=0.0509, p=0.686, focus n=756) | F negative->none; P negative->none; agree=False |  |
+| 16 | Korea | FLKR | QQQ | 1.00 | negative (b=-0.1223, ic=-0.150, p=0.00737, n=756) | none (b=-0.0976, ic=-0.074, p=0.125, n=756) | none (delta=-0.0893, p=0.17, focus n=756) | none (delta=0.0533, p=0.572, focus n=756) | F negative->none; P negative->none; agree=False |  |
+| 17 | Korea | FLKR | SPY | 1.00 | negative (b=-0.1513, ic=-0.143, p=0.00764, n=756) | none (b=-0.1388, ic=-0.081, p=0.123, n=756) | none (delta=-0.1260, p=0.142, focus n=756) | none (delta=0.0477, p=0.718, focus n=756) | F negative->none; P negative->none; agree=False |  |
+| 18 | Korea | FLKR | DIA | 1.00 | negative (b=-0.1148, ic=-0.106, p=0.0301, n=756) | none (b=-0.1231, ic=-0.070, p=0.23, n=756) | none (delta=-0.0884, p=0.3, focus n=756) | none (delta=0.0350, p=0.813, focus n=756) | F none->none; P none->none; agree=False |  |
+| 19 | Korea | KORU | us_basket | 1.00 | negative (b=-0.1425, ic=-0.141, p=0.00746, n=756) | none (b=-0.4697, ic=-0.094, p=0.0518, n=756) | none (delta=-0.0831, p=0.241, focus n=756) | none (delta=0.0134, p=0.966, focus n=756) | F negative->none; P negative->none; agree=False |  |
+| 20 | Korea | KORU | QQQ | 1.00 | negative (b=-0.1223, ic=-0.150, p=0.00737, n=756) | none (b=-0.3437, ic=-0.085, p=0.058, n=756) | none (delta=-0.0730, p=0.202, focus n=756) | none (delta=0.0346, p=0.886, focus n=756) | F negative->none; P negative->none; agree=False |  |
+| 21 | Korea | KORU | DIA | 1.00 | negative (b=-0.1148, ic=-0.106, p=0.0301, n=756) | none (b=-0.4386, ic=-0.081, p=0.116, n=756) | none (delta=-0.0575, p=0.43, focus n=756) | none (delta=0.0357, p=0.921, focus n=756) | F none->none; P none->none; agree=False |  |
+| 22 | ChinaHK | FXI | us_basket | 1.00 | none (b=-0.0781, ic=-0.073, p=0.114, n=762) | negative (b=-0.1823, ic=-0.097, p=0.0354, n=762) | none (delta=0.0369, p=0.536, focus n=762) | none (delta=0.1983, p=0.0743, focus n=762) | F none->none; P negative->none; agree=False |  |
+| 23 | ChinaHK | FXI | DIA | 1.00 | none (b=-0.0769, ic=-0.067, p=0.16, n=762) | negative (b=-0.2101, ic=-0.104, p=0.0241, n=762) | none (delta=0.0716, p=0.278, focus n=762) | none (delta=0.2206, p=0.064, focus n=762) | F none->none; P negative->none; agree=False |  |
+| 24 | ChinaHK | EWH | us_basket | 1.00 | none (b=-0.0781, ic=-0.073, p=0.114, n=762) | negative (b=-0.1526, ic=-0.117, p=0.0211, n=762) | none (delta=-0.0836, p=0.136, focus n=762) | none (delta=0.0543, p=0.508, focus n=762) | F none->none; P negative->none; agree=False |  |
+| 25 | ChinaHK | EWH | QQQ | 1.00 | none (b=-0.0613, ic=-0.071, p=0.112, n=762) | negative (b=-0.1239, ic=-0.118, p=0.0179, n=762) | none (delta=-0.0713, p=0.083, focus n=762) | none (delta=-0.0364, p=0.533, focus n=762) | F negative->none; P negative->none; agree=False |  |
+| 26 | ChinaHK | EWH | SPY | 1.00 | none (b=-0.0794, ic=-0.071, p=0.118, n=762) | negative (b=-0.1485, ic=-0.109, p=0.0221, n=762) | none (delta=-0.0627, p=0.289, focus n=762) | none (delta=0.1008, p=0.228, focus n=762) | F none->none; P negative->none; agree=False |  |
+| 27 | ChinaHK | ASHR | us_basket | 1.00 | none (b=-0.0781, ic=-0.073, p=0.114, n=762) | negative (b=-0.1867, ic=-0.122, p=0.0067, n=762) | none (delta=0.0096, p=0.874, focus n=762) | none (delta=-0.0352, p=0.711, focus n=762) | F none->none; P negative->none; agree=False |  |
+| 28 | ChinaHK | ASHR | QQQ | 1.00 | none (b=-0.0613, ic=-0.071, p=0.112, n=762) | negative (b=-0.1232, ic=-0.100, p=0.0272, n=762) | none (delta=0.0015, p=0.975, focus n=762) | none (delta=-0.0063, p=0.934, focus n=762) | F negative->none; P negative->none; agree=False |  |
+| 29 | ChinaHK | ASHR | SPY | 1.00 | none (b=-0.0794, ic=-0.071, p=0.118, n=762) | negative (b=-0.1908, ic=-0.120, p=0.0046, n=762) | none (delta=0.0154, p=0.805, focus n=762) | none (delta=-0.0372, p=0.698, focus n=762) | F none->none; P negative->none; agree=False |  |
+| 30 | ChinaHK | ASHR | DIA | 1.00 | none (b=-0.0769, ic=-0.067, p=0.16, n=762) | negative (b=-0.2240, ic=-0.137, p=0.00308, n=762) | none (delta=0.0160, p=0.814, focus n=762) | none (delta=-0.0682, p=0.509, focus n=762) | F none->none; P negative->none; agree=False |  |
+| 31 | India | INDA | QQQ | 1.00 | none (b=-0.0279, ic=-0.034, p=0.496, n=754) | negative (b=-0.1680, ic=-0.129, p=0.0462, n=754) | none (delta=-0.0345, p=0.453, focus n=754) | none (delta=-0.0907, p=0.322, focus n=754) | F none->none; P negative->none; agree=False | alignment |
+| 32 | Japan | DXJ | DIA | 0.75 | none (b=0.1139, ic=0.126, p=0.0592, n=751) | none (b=-0.1401, ic=-0.101, p=0.0864, n=751) | negative (delta=-0.1733, p=0.0477, focus n=751) | none (delta=-0.0617, p=0.562, focus n=751) | F none->positive; P none->none; agree=False |  |
+| 33 | India | EPI | us_basket | 0.75 | none (b=-0.0310, ic=-0.030, p=0.652, n=754) | none (b=-0.1941, ic=-0.128, p=0.0571, n=754) | negative (delta=-0.2163, p=0.00665, focus n=754) | none (delta=0.0704, p=0.548, focus n=754) | F none->none; P none->none; agree=False | alignment |
+| 34 | India | EPI | SPY | 0.75 | none (b=-0.0412, ic=-0.038, p=0.585, n=754) | none (b=-0.1887, ic=-0.119, p=0.0631, n=754) | negative (delta=-0.2146, p=0.0125, focus n=754) | none (delta=0.1125, p=0.337, focus n=754) | F none->none; P none->none; agree=False | alignment |
+| 35 | Japan | EWJ | us_basket | 0.00 | none (b=0.0954, ic=0.113, p=0.0549, n=751) | none (b=-0.0679, ic=-0.059, p=0.213, n=751) | none (delta=-0.0876, p=0.142, focus n=751) | none (delta=0.0825, p=0.19, focus n=751) | F none->positive; P none->none; agree=False |  |
+| 36 | Japan | EWJ | QQQ | 0.00 | none (b=0.0651, ic=0.095, p=0.0602, n=751) | none (b=-0.0581, ic=-0.063, p=0.164, n=751) | none (delta=-0.0453, p=0.27, focus n=751) | none (delta=0.0197, p=0.674, focus n=751) | F none->positive; P negative->none; agree=False |  |
+| 37 | Japan | EWJ | SPY | 0.00 | none (b=0.0946, ic=0.108, p=0.0674, n=751) | none (b=-0.0642, ic=-0.054, p=0.241, n=751) | none (delta=-0.1091, p=0.0859, focus n=751) | none (delta=0.1102, p=0.09, focus n=751) | F none->positive; P none->none; agree=False |  |
+| 38 | Japan | EWJ | DIA | 0.00 | none (b=0.1139, ic=0.126, p=0.0592, n=751) | none (b=-0.0637, ic=-0.052, p=0.339, n=751) | none (delta=-0.0698, p=0.349, focus n=751) | none (delta=0.1303, p=0.0949, focus n=751) | F none->positive; P none->none; agree=False |  |
+| 39 | ChinaHK | FXI | QQQ | 0.00 | none (b=-0.0613, ic=-0.071, p=0.112, n=762) | none (b=-0.1229, ic=-0.081, p=0.0799, n=762) | none (delta=0.0013, p=0.977, focus n=762) | none (delta=0.1294, p=0.155, focus n=762) | F negative->none; P negative->none; agree=False |  |
+| 40 | ChinaHK | EWH | DIA | 0.00 | none (b=-0.0769, ic=-0.067, p=0.16, n=762) | none (b=-0.1497, ic=-0.107, p=0.0519, n=762) | none (delta=-0.0139, p=0.821, focus n=762) | none (delta=0.0851, p=0.34, focus n=762) | F none->none; P none->none; agree=False |  |
+| 41 | India | INDA | us_basket | 0.00 | none (b=-0.0310, ic=-0.030, p=0.652, n=754) | none (b=-0.2103, ic=-0.130, p=0.0622, n=754) | none (delta=-0.0359, p=0.627, focus n=754) | none (delta=-0.0759, p=0.536, focus n=754) | F none->none; P negative->none; agree=False | alignment |
+| 42 | India | INDA | SPY | 0.00 | none (b=-0.0412, ic=-0.038, p=0.585, n=754) | none (b=-0.2045, ic=-0.121, p=0.0621, n=754) | none (delta=-0.0425, p=0.598, focus n=754) | none (delta=-0.0519, p=0.668, focus n=754) | F none->none; P none->none; agree=False | alignment |
+| 43 | India | INDA | DIA | 0.00 | none (b=-0.0140, ic=-0.013, p=0.882, n=754) | none (b=-0.2136, ic=-0.123, p=0.127, n=754) | none (delta=-0.0179, p=0.857, focus n=754) | none (delta=-0.0483, p=0.748, focus n=754) | F none->none; P none->none; agree=False | alignment |
+| 44 | India | EPI | DIA | 0.00 | none (b=-0.0140, ic=-0.013, p=0.882, n=754) | none (b=-0.1872, ic=-0.115, p=0.133, n=754) | none (delta=-0.1950, p=0.0621, focus n=754) | none (delta=0.1210, p=0.38, focus n=754) | F none->none; P none->none; agree=False | alignment |
 
 ## Bin Details
 
@@ -69,114 +70,114 @@ Question: was 2019-2022 a real signed coupling regime, and could it have been de
 
 | Proxy | Cause | Target | pre-2013 | 2013-2015 | 2016-2018 | 2019-2022 | 2023-2026 |
 |---|---|---|---|---|---|---|---|
-| FXI | SPY | foreign | negative (b=-0.108, p=0.0278) | none (b=-0.034, p=0.531) | negative (b=-0.120, p=0.0106) | none (b=-0.042, p=0.337) | none (b=-0.032, p=0.624) |
-| FXI | SPY | proxy | negative (b=-0.389, p=2e-05) | none (b=-0.141, p=0.132) | negative (b=-0.212, p=0.0137) | negative (b=-0.166, p=0.0447) | none (b=-0.149, p=0.137) |
-| FXI | DIA | foreign | negative (b=-0.135, p=0.00877) | none (b=-0.032, p=0.588) | negative (b=-0.128, p=0.0098) | none (b=-0.042, p=0.37) | none (b=-0.016, p=0.832) |
-| FXI | DIA | proxy | negative (b=-0.415, p=2.06e-05) | none (b=-0.156, p=0.125) | negative (b=-0.218, p=0.0143) | negative (b=-0.213, p=0.0218) | none (b=-0.146, p=0.195) |
-| ASHR | us_basket | foreign | none | none (b=-0.007, p=0.915) | negative (b=-0.106, p=0.0202) | none (b=-0.043, p=0.313) | none (b=-0.040, p=0.51) |
-| ASHR | us_basket | proxy | none | none (b=-0.062, p=0.775) | none (b=-0.128, p=0.183) | negative (b=-0.145, p=0.0409) | none (b=-0.040, p=0.596) |
-| ASHR | SPY | foreign | none | none (b=-0.029, p=0.662) | negative (b=-0.120, p=0.0106) | none (b=-0.042, p=0.337) | none (b=-0.032, p=0.624) |
-| ASHR | SPY | proxy | none | none (b=-0.112, p=0.603) | none (b=-0.117, p=0.25) | negative (b=-0.145, p=0.0368) | none (b=-0.033, p=0.671) |
-| ASHR | DIA | foreign | none | none (b=-0.032, p=0.641) | negative (b=-0.128, p=0.0098) | none (b=-0.042, p=0.37) | none (b=-0.016, p=0.832) |
-| ASHR | DIA | proxy | none | none (b=-0.166, p=0.464) | none (b=-0.103, p=0.312) | negative (b=-0.204, p=0.0114) | none (b=-0.019, p=0.826) |
-| FXI | us_basket | foreign | negative (b=-0.097, p=0.0457) | none (b=-0.017, p=0.755) | negative (b=-0.106, p=0.0202) | none (b=-0.043, p=0.313) | none (b=-0.040, p=0.51) |
-| FXI | us_basket | proxy | negative (b=-0.359, p=0.000108) | none (b=-0.095, p=0.335) | negative (b=-0.195, p=0.0158) | none (b=-0.162, p=0.0524) | none (b=-0.156, p=0.1) |
-| FXI | QQQ | foreign | none (b=-0.045, p=0.259) | none (b=0.006, p=0.89) | none (b=-0.065, p=0.0795) | none (b=-0.035, p=0.294) | none (b=-0.048, p=0.271) |
-| FXI | QQQ | proxy | negative (b=-0.237, p=0.00347) | none (b=-0.010, p=0.911) | negative (b=-0.135, p=0.0325) | none (b=-0.100, p=0.136) | none (b=-0.131, p=0.0544) |
-| EWH | us_basket | foreign | none (b=0.047, p=0.0924) | none (b=-0.017, p=0.755) | negative (b=-0.106, p=0.0202) | none (b=-0.043, p=0.313) | none (b=-0.040, p=0.51) |
-| EWH | us_basket | proxy | negative (b=-0.180, p=0.000229) | none (b=0.054, p=0.536) | none (b=-0.061, p=0.28) | none (b=-0.118, p=0.0783) | none (b=-0.087, p=0.167) |
-| EWH | QQQ | foreign | none (b=0.030, p=0.0521) | none (b=0.006, p=0.89) | none (b=-0.065, p=0.0795) | none (b=-0.035, p=0.294) | none (b=-0.048, p=0.271) |
-| EWH | QQQ | proxy | negative (b=-0.073, p=0.00517) | none (b=0.096, p=0.223) | none (b=-0.029, p=0.52) | none (b=-0.088, p=0.0896) | negative (b=-0.100, p=0.0272) |
-| EWH | SPY | foreign | none (b=0.030, p=0.354) | none (b=-0.034, p=0.531) | negative (b=-0.120, p=0.0106) | none (b=-0.042, p=0.337) | none (b=-0.032, p=0.624) |
-| EWH | SPY | proxy | negative (b=-0.224, p=4.01e-05) | none (b=0.012, p=0.878) | none (b=-0.074, p=0.222) | none (b=-0.113, p=0.0822) | none (b=-0.080, p=0.222) |
-| EWH | DIA | foreign | none (b=-0.016, p=0.615) | none (b=-0.032, p=0.588) | negative (b=-0.128, p=0.0098) | none (b=-0.042, p=0.37) | none (b=-0.016, p=0.832) |
-| EWH | DIA | proxy | negative (b=-0.224, p=6.5e-06) | none (b=0.014, p=0.873) | none (b=-0.085, p=0.158) | none (b=-0.135, p=0.0882) | none (b=-0.028, p=0.715) |
-| ASHR | QQQ | foreign | none | none (b=0.024, p=0.647) | none (b=-0.065, p=0.0795) | none (b=-0.035, p=0.294) | none (b=-0.048, p=0.271) |
-| ASHR | QQQ | proxy | none | none (b=0.043, p=0.814) | none (b=-0.124, p=0.107) | none (b=-0.083, p=0.135) | none (b=-0.045, p=0.411) |
+| FXI | SPY | foreign | negative (b=-0.146, p=0.0029) | none (b=-0.058, p=0.359) | negative (b=-0.149, p=0.0123) | none (b=-0.079, p=0.118) | none (b=-0.081, p=0.143) |
+| FXI | SPY | proxy | negative (b=-0.508, p=1.52e-07) | negative (b=-0.205, p=0.0203) | negative (b=-0.277, p=0.00591) | negative (b=-0.190, p=0.0277) | negative (b=-0.218, p=0.0103) |
+| FXI | us_basket | foreign | negative (b=-0.130, p=0.00658) | none (b=-0.035, p=0.581) | negative (b=-0.133, p=0.0205) | none (b=-0.078, p=0.114) | none (b=-0.085, p=0.116) |
+| FXI | us_basket | proxy | negative (b=-0.468, p=3.14e-06) | none (b=-0.157, p=0.0775) | negative (b=-0.256, p=0.00678) | negative (b=-0.182, p=0.0354) | negative (b=-0.219, p=0.00819) |
+| FXI | DIA | foreign | negative (b=-0.177, p=0.000584) | none (b=-0.059, p=0.385) | negative (b=-0.159, p=0.00998) | none (b=-0.077, p=0.16) | none (b=-0.056, p=0.408) |
+| FXI | DIA | proxy | negative (b=-0.530, p=4.1e-07) | negative (b=-0.214, p=0.0229) | negative (b=-0.283, p=0.00631) | negative (b=-0.210, p=0.0241) | negative (b=-0.201, p=0.0427) |
+| EWH | us_basket | foreign | none (b=0.025, p=0.416) | none (b=-0.035, p=0.581) | negative (b=-0.133, p=0.0205) | none (b=-0.078, p=0.114) | none (b=-0.085, p=0.116) |
+| EWH | us_basket | proxy | negative (b=-0.232, p=4.77e-05) | none (b=0.008, p=0.908) | none (b=-0.101, p=0.116) | negative (b=-0.153, p=0.0211) | none (b=-0.126, p=0.0535) |
+| EWH | QQQ | foreign | none (b=0.023, p=0.141) | none (b=0.003, p=0.959) | none (b=-0.082, p=0.0721) | none (b=-0.061, p=0.112) | negative (b=-0.082, p=0.0491) |
+| EWH | QQQ | proxy | negative (b=-0.092, p=0.00215) | none (b=0.063, p=0.361) | none (b=-0.051, p=0.322) | negative (b=-0.124, p=0.0179) | negative (b=-0.131, p=0.00724) |
+| EWH | SPY | foreign | none (b=0.001, p=0.974) | none (b=-0.058, p=0.359) | negative (b=-0.149, p=0.0123) | none (b=-0.079, p=0.118) | none (b=-0.081, p=0.143) |
+| EWH | SPY | proxy | negative (b=-0.284, p=6.68e-06) | none (b=-0.037, p=0.598) | none (b=-0.119, p=0.0793) | negative (b=-0.149, p=0.0221) | none (b=-0.121, p=0.0701) |
+| ASHR | us_basket | foreign | none | none (b=-0.024, p=0.742) | negative (b=-0.133, p=0.0205) | none (b=-0.078, p=0.114) | none (b=-0.085, p=0.116) |
+| ASHR | us_basket | proxy | none | none (b=-0.217, p=0.266) | none (b=-0.217, p=0.0609) | negative (b=-0.187, p=0.0067) | none (b=-0.078, p=0.246) |
+| ASHR | QQQ | foreign | none | none (b=0.020, p=0.73) | none (b=-0.082, p=0.0721) | none (b=-0.061, p=0.112) | negative (b=-0.082, p=0.0491) |
+| ASHR | QQQ | proxy | none | none (b=-0.103, p=0.525) | negative (b=-0.186, p=0.0462) | negative (b=-0.123, p=0.0272) | none (b=-0.076, p=0.141) |
+| ASHR | SPY | foreign | none | none (b=-0.052, p=0.502) | negative (b=-0.149, p=0.0123) | none (b=-0.079, p=0.118) | none (b=-0.081, p=0.143) |
+| ASHR | SPY | proxy | none | none (b=-0.260, p=0.203) | none (b=-0.214, p=0.0772) | negative (b=-0.191, p=0.0046) | none (b=-0.073, p=0.285) |
+| ASHR | DIA | foreign | none | none (b=-0.061, p=0.456) | negative (b=-0.159, p=0.00998) | none (b=-0.077, p=0.16) | none (b=-0.056, p=0.408) |
+| ASHR | DIA | proxy | none | none (b=-0.301, p=0.142) | none (b=-0.199, p=0.0937) | negative (b=-0.224, p=0.00308) | none (b=-0.051, p=0.503) |
+| FXI | QQQ | foreign | none (b=-0.062, p=0.113) | none (b=0.003, p=0.959) | none (b=-0.082, p=0.0721) | none (b=-0.061, p=0.112) | negative (b=-0.082, p=0.0491) |
+| FXI | QQQ | proxy | negative (b=-0.316, p=0.000499) | none (b=-0.061, p=0.444) | negative (b=-0.179, p=0.0152) | none (b=-0.123, p=0.0799) | negative (b=-0.179, p=0.00432) |
+| EWH | DIA | foreign | none (b=-0.056, p=0.0921) | none (b=-0.059, p=0.385) | negative (b=-0.159, p=0.00998) | none (b=-0.077, p=0.16) | none (b=-0.056, p=0.408) |
+| EWH | DIA | proxy | negative (b=-0.274, p=4.71e-07) | none (b=-0.030, p=0.695) | negative (b=-0.135, p=0.0452) | none (b=-0.150, p=0.0519) | none (b=-0.062, p=0.428) |
 
 ### India
 
 | Proxy | Cause | Target | pre-2013 | 2013-2015 | 2016-2018 | 2019-2022 | 2023-2026 |
 |---|---|---|---|---|---|---|---|
-| EPI | us_basket | foreign | positive (b=0.315, p=2.05e-08) | none (b=0.093, p=0.091) | none (b=-0.001, p=0.989) | none (b=-0.020, p=0.759) | none (b=0.019, p=0.449) |
-| EPI | us_basket | proxy | negative (b=-0.275, p=0.000656) | none (b=-0.034, p=0.822) | negative (b=-0.183, p=0.00786) | none (b=-0.149, p=0.153) | negative (b=-0.104, p=0.0306) |
-| EPI | QQQ | foreign | positive (b=0.300, p=4.53e-10) | none (b=0.085, p=0.0557) | none (b=0.024, p=0.469) | none (b=-0.020, p=0.634) | none (b=0.008, p=0.688) |
-| EPI | QQQ | proxy | negative (b=-0.177, p=0.018) | none (b=0.050, p=0.725) | none (b=-0.096, p=0.0761) | none (b=-0.116, p=0.126) | negative (b=-0.086, p=0.0145) |
-| EPI | SPY | foreign | positive (b=0.284, p=2.29e-07) | none (b=0.089, p=0.119) | none (b=-0.016, p=0.735) | none (b=-0.027, p=0.698) | none (b=0.020, p=0.43) |
-| EPI | SPY | proxy | negative (b=-0.309, p=8.91e-05) | none (b=-0.083, p=0.527) | negative (b=-0.229, p=0.00218) | none (b=-0.144, p=0.167) | negative (b=-0.105, p=0.0331) |
-| EPI | DIA | foreign | positive (b=0.311, p=1.08e-06) | none (b=0.084, p=0.156) | none (b=-0.028, p=0.556) | none (b=-0.006, p=0.946) | none (b=0.031, p=0.278) |
-| EPI | DIA | proxy | negative (b=-0.313, p=0.000248) | none (b=-0.105, p=0.478) | negative (b=-0.227, p=0.00205) | none (b=-0.160, p=0.202) | none (b=-0.093, p=0.132) |
-| INDA | us_basket | foreign | none (b=-0.066, p=0.442) | none (b=0.093, p=0.091) | none (b=-0.001, p=0.989) | none (b=-0.020, p=0.759) | none (b=0.019, p=0.449) |
-| INDA | us_basket | proxy | none (b=0.163, p=0.331) | none (b=-0.092, p=0.375) | negative (b=-0.196, p=0.00937) | none (b=-0.168, p=0.169) | negative (b=-0.099, p=0.0315) |
-| INDA | QQQ | foreign | none (b=-0.061, p=0.383) | none (b=0.085, p=0.0557) | none (b=0.024, p=0.469) | none (b=-0.020, p=0.634) | none (b=0.008, p=0.688) |
-| INDA | QQQ | proxy | none (b=0.096, p=0.469) | none (b=-0.034, p=0.697) | none (b=-0.099, p=0.0951) | none (b=-0.126, p=0.155) | negative (b=-0.082, p=0.0146) |
-| INDA | SPY | foreign | none (b=-0.056, p=0.528) | none (b=0.089, p=0.119) | none (b=-0.016, p=0.735) | none (b=-0.027, p=0.698) | none (b=0.020, p=0.43) |
-| INDA | SPY | proxy | none (b=0.179, p=0.303) | none (b=-0.113, p=0.265) | negative (b=-0.245, p=0.00257) | none (b=-0.163, p=0.176) | negative (b=-0.102, p=0.0291) |
-| INDA | DIA | foreign | none (b=-0.064, p=0.497) | none (b=0.084, p=0.156) | none (b=-0.028, p=0.556) | none (b=-0.006, p=0.946) | none (b=0.031, p=0.278) |
-| INDA | DIA | proxy | none (b=0.215, p=0.278) | none (b=-0.136, p=0.209) | negative (b=-0.253, p=0.00197) | none (b=-0.189, p=0.204) | none (b=-0.085, p=0.151) |
+| EPI | QQQ | foreign | positive (b=0.285, p=1.21e-07) | none (b=0.064, p=0.191) | none (b=-0.001, p=0.973) | none (b=-0.028, p=0.496) | none (b=-0.008, p=0.753) |
+| EPI | QQQ | proxy | negative (b=-0.228, p=0.00668) | none (b=-0.013, p=0.914) | negative (b=-0.133, p=0.0325) | negative (b=-0.161, p=0.0348) | none (b=-0.065, p=0.196) |
+| INDA | QQQ | foreign | none (b=-0.057, p=0.556) | none (b=0.064, p=0.191) | none (b=-0.001, p=0.973) | none (b=-0.028, p=0.496) | none (b=-0.008, p=0.753) |
+| INDA | QQQ | proxy | none (b=0.082, p=0.6) | none (b=-0.076, p=0.342) | none (b=-0.133, p=0.055) | negative (b=-0.168, p=0.0462) | none (b=-0.062, p=0.19) |
+| EPI | us_basket | foreign | positive (b=0.291, p=1.32e-06) | none (b=0.067, p=0.269) | none (b=-0.031, p=0.533) | none (b=-0.031, p=0.652) | none (b=0.005, p=0.878) |
+| EPI | us_basket | proxy | negative (b=-0.333, p=0.000115) | none (b=-0.118, p=0.323) | negative (b=-0.230, p=0.004) | none (b=-0.194, p=0.0571) | none (b=-0.095, p=0.201) |
+| EPI | SPY | foreign | positive (b=0.262, p=1.06e-05) | none (b=0.063, p=0.318) | none (b=-0.052, p=0.331) | none (b=-0.041, p=0.585) | none (b=0.006, p=0.846) |
+| EPI | SPY | proxy | negative (b=-0.365, p=1.5e-05) | none (b=-0.169, p=0.116) | negative (b=-0.281, p=0.00148) | none (b=-0.189, p=0.0631) | none (b=-0.096, p=0.222) |
+| INDA | us_basket | foreign | none (b=-0.039, p=0.738) | none (b=0.067, p=0.269) | none (b=-0.031, p=0.533) | none (b=-0.031, p=0.652) | none (b=0.005, p=0.878) |
+| INDA | us_basket | proxy | none (b=0.169, p=0.394) | none (b=-0.150, p=0.119) | negative (b=-0.243, p=0.00688) | none (b=-0.210, p=0.0622) | none (b=-0.087, p=0.215) |
+| INDA | SPY | foreign | none (b=-0.018, p=0.878) | none (b=0.063, p=0.318) | none (b=-0.052, p=0.331) | none (b=-0.041, p=0.585) | none (b=0.006, p=0.846) |
+| INDA | SPY | proxy | none (b=0.189, p=0.356) | none (b=-0.173, p=0.08) | negative (b=-0.295, p=0.00262) | none (b=-0.205, p=0.0621) | none (b=-0.092, p=0.215) |
+| INDA | DIA | foreign | none (b=-0.017, p=0.891) | none (b=0.058, p=0.374) | none (b=-0.051, p=0.343) | none (b=-0.014, p=0.882) | none (b=0.027, p=0.477) |
+| INDA | DIA | proxy | none (b=0.252, p=0.28) | none (b=-0.202, p=0.0505) | negative (b=-0.299, p=0.00255) | none (b=-0.214, p=0.127) | none (b=-0.084, p=0.302) |
+| EPI | DIA | foreign | positive (b=0.279, p=2.48e-05) | none (b=0.058, p=0.374) | none (b=-0.051, p=0.343) | none (b=-0.014, p=0.882) | none (b=0.027, p=0.477) |
+| EPI | DIA | proxy | negative (b=-0.373, p=1.6e-05) | none (b=-0.197, p=0.0982) | negative (b=-0.271, p=0.00192) | none (b=-0.187, p=0.133) | none (b=-0.102, p=0.234) |
 
 ### Japan
 
 | Proxy | Cause | Target | pre-2013 | 2013-2015 | 2016-2018 | 2019-2022 | 2023-2026 |
 |---|---|---|---|---|---|---|---|
-| DXJ | us_basket | foreign | positive (b=0.326, p=7.45e-07) | none (b=0.095, p=0.255) | positive (b=0.124, p=0.0432) | none (b=0.071, p=0.0978) | positive (b=0.370, p=1.69e-05) |
-| DXJ | us_basket | proxy | none (b=-0.019, p=0.778) | none (b=-0.018, p=0.885) | none (b=-0.044, p=0.546) | negative (b=-0.163, p=0.0132) | none (b=-0.203, p=0.112) |
-| DXJ | QQQ | foreign | positive (b=0.275, p=2.76e-07) | none (b=0.082, p=0.229) | none (b=0.070, p=0.142) | none (b=0.052, p=0.0795) | positive (b=0.283, p=5.85e-05) |
-| DXJ | QQQ | proxy | none (b=-0.019, p=0.727) | none (b=0.003, p=0.973) | none (b=-0.044, p=0.445) | negative (b=-0.116, p=0.0169) | none (b=-0.157, p=0.0939) |
-| DXJ | SPY | foreign | positive (b=0.315, p=1.76e-06) | none (b=0.094, p=0.265) | positive (b=0.149, p=0.0245) | none (b=0.074, p=0.0997) | positive (b=0.380, p=6.95e-06) |
-| DXJ | SPY | proxy | none (b=-0.034, p=0.623) | none (b=-0.045, p=0.724) | none (b=-0.048, p=0.54) | negative (b=-0.160, p=0.0126) | none (b=-0.216, p=0.0927) |
-| DXJ | DIA | foreign | positive (b=0.339, p=2.88e-06) | none (b=0.090, p=0.313) | positive (b=0.151, p=0.0221) | none (b=0.077, p=0.154) | positive (b=0.363, p=0.000563) |
-| DXJ | DIA | proxy | none (b=0.002, p=0.981) | none (b=-0.019, p=0.889) | none (b=-0.027, p=0.74) | negative (b=-0.191, p=0.0197) | none (b=-0.188, p=0.22) |
-| EWJ | us_basket | foreign | positive (b=0.207, p=1.57e-11) | none (b=0.095, p=0.255) | positive (b=0.124, p=0.0432) | none (b=0.071, p=0.0978) | positive (b=0.370, p=1.69e-05) |
-| EWJ | us_basket | proxy | negative (b=-0.109, p=0.00104) | none (b=-0.008, p=0.933) | none (b=-0.028, p=0.616) | none (b=-0.075, p=0.136) | none (b=-0.162, p=0.0608) |
-| EWJ | QQQ | foreign | positive (b=0.124, p=7.62e-10) | none (b=0.082, p=0.229) | none (b=0.070, p=0.142) | none (b=0.052, p=0.0795) | positive (b=0.283, p=5.85e-05) |
-| EWJ | QQQ | proxy | negative (b=-0.051, p=0.0186) | none (b=0.016, p=0.82) | none (b=-0.030, p=0.488) | none (b=-0.050, p=0.194) | negative (b=-0.133, p=0.0349) |
-| EWJ | SPY | foreign | positive (b=0.229, p=5.5e-11) | none (b=0.094, p=0.265) | positive (b=0.149, p=0.0245) | none (b=0.074, p=0.0997) | positive (b=0.380, p=6.95e-06) |
-| EWJ | SPY | proxy | negative (b=-0.130, p=0.000485) | none (b=-0.026, p=0.782) | none (b=-0.025, p=0.677) | none (b=-0.074, p=0.141) | negative (b=-0.174, p=0.0456) |
-| EWJ | DIA | foreign | positive (b=0.208, p=5.29e-07) | none (b=0.090, p=0.313) | positive (b=0.151, p=0.0221) | none (b=0.077, p=0.154) | positive (b=0.363, p=0.000563) |
-| EWJ | DIA | proxy | negative (b=-0.166, p=0.00013) | none (b=-0.024, p=0.805) | none (b=-0.019, p=0.762) | none (b=-0.096, p=0.122) | none (b=-0.132, p=0.224) |
+| DXJ | us_basket | foreign | positive (b=0.328, p=1.47e-05) | none (b=0.083, p=0.415) | none (b=0.083, p=0.201) | none (b=0.095, p=0.0549) | positive (b=0.347, p=0.000471) |
+| DXJ | us_basket | proxy | none (b=-0.046, p=0.549) | none (b=-0.140, p=0.259) | none (b=-0.147, p=0.0973) | negative (b=-0.140, p=0.0347) | none (b=-0.257, p=0.074) |
+| DXJ | QQQ | foreign | positive (b=0.279, p=2.16e-06) | none (b=0.064, p=0.452) | none (b=0.045, p=0.377) | none (b=0.065, p=0.0602) | positive (b=0.273, p=0.000909) |
+| DXJ | QQQ | proxy | none (b=-0.039, p=0.512) | none (b=-0.117, p=0.218) | none (b=-0.127, p=0.0636) | negative (b=-0.114, p=0.0271) | none (b=-0.191, p=0.0782) |
+| DXJ | SPY | foreign | positive (b=0.315, p=4.21e-05) | none (b=0.088, p=0.388) | none (b=0.104, p=0.142) | none (b=0.095, p=0.0674) | positive (b=0.355, p=0.000274) |
+| DXJ | SPY | proxy | none (b=-0.063, p=0.419) | none (b=-0.155, p=0.236) | none (b=-0.154, p=0.107) | negative (b=-0.135, p=0.0373) | none (b=-0.273, p=0.0553) |
+| DXJ | DIA | foreign | positive (b=0.340, p=8.04e-05) | none (b=0.087, p=0.425) | none (b=0.102, p=0.142) | none (b=0.114, p=0.0592) | positive (b=0.329, p=0.00831) |
+| DXJ | DIA | proxy | none (b=-0.024, p=0.779) | none (b=-0.122, p=0.383) | none (b=-0.128, p=0.183) | none (b=-0.140, p=0.0864) | none (b=-0.251, p=0.149) |
+| EWJ | us_basket | foreign | positive (b=0.179, p=1.23e-06) | none (b=0.083, p=0.415) | none (b=0.083, p=0.201) | none (b=0.095, p=0.0549) | positive (b=0.347, p=0.000471) |
+| EWJ | us_basket | proxy | negative (b=-0.154, p=2.21e-05) | none (b=-0.083, p=0.372) | none (b=-0.085, p=0.229) | none (b=-0.068, p=0.213) | negative (b=-0.193, p=0.0495) |
+| EWJ | QQQ | foreign | positive (b=0.102, p=1.55e-05) | none (b=0.064, p=0.452) | none (b=0.045, p=0.377) | none (b=0.065, p=0.0602) | positive (b=0.273, p=0.000909) |
+| EWJ | QQQ | proxy | negative (b=-0.073, p=0.00179) | none (b=-0.054, p=0.462) | none (b=-0.074, p=0.165) | none (b=-0.058, p=0.164) | negative (b=-0.152, p=0.0375) |
+| EWJ | SPY | foreign | positive (b=0.200, p=2e-06) | none (b=0.088, p=0.388) | none (b=0.104, p=0.142) | none (b=0.095, p=0.0674) | positive (b=0.355, p=0.000274) |
+| EWJ | SPY | proxy | negative (b=-0.182, p=8.57e-06) | none (b=-0.095, p=0.336) | none (b=-0.084, p=0.273) | none (b=-0.064, p=0.241) | negative (b=-0.206, p=0.0355) |
+| EWJ | DIA | foreign | positive (b=0.182, p=0.000415) | none (b=0.087, p=0.425) | none (b=0.102, p=0.142) | none (b=0.114, p=0.0592) | positive (b=0.329, p=0.00831) |
+| EWJ | DIA | proxy | negative (b=-0.213, p=1.07e-05) | none (b=-0.096, p=0.357) | none (b=-0.077, p=0.318) | none (b=-0.064, p=0.339) | none (b=-0.172, p=0.169) |
 
 ### Korea
 
 | Proxy | Cause | Target | pre-2013 | 2013-2015 | 2016-2018 | 2019-2022 | 2023-2026 |
 |---|---|---|---|---|---|---|---|
-| EWY | us_basket | foreign | negative (b=-0.142, p=5.69e-06) | negative (b=-0.131, p=0.00834) | negative (b=-0.128, p=0.00418) | negative (b=-0.126, p=0.00601) | none (b=0.021, p=0.722) |
-| EWY | us_basket | proxy | none (b=-0.052, p=0.368) | none (b=-0.103, p=0.141) | negative (b=-0.222, p=0.00745) | negative (b=-0.183, p=0.0473) | negative (b=-0.253, p=0.00992) |
-| EWY | SPY | foreign | negative (b=-0.159, p=5.61e-06) | negative (b=-0.145, p=0.00439) | negative (b=-0.130, p=0.00554) | negative (b=-0.126, p=0.00837) | none (b=0.022, p=0.706) |
-| EWY | SPY | proxy | none (b=-0.116, p=0.075) | none (b=-0.126, p=0.0794) | negative (b=-0.230, p=0.00994) | negative (b=-0.185, p=0.0384) | negative (b=-0.265, p=0.00725) |
-| KORU | SPY | foreign | none | negative (b=-0.141, p=0.00871) | negative (b=-0.130, p=0.00554) | negative (b=-0.126, p=0.00837) | none (b=0.022, p=0.706) |
-| KORU | SPY | proxy | none | none (b=0.107, p=0.621) | none (b=-0.498, p=0.0672) | negative (b=-0.488, p=0.0388) | negative (b=-0.710, p=0.0118) |
-| EWY | QQQ | foreign | negative (b=-0.078, p=0.000167) | negative (b=-0.092, p=0.0251) | negative (b=-0.099, p=0.00396) | negative (b=-0.109, p=0.00386) | none (b=0.000, p=0.993) |
-| EWY | QQQ | proxy | none (b=0.028, p=0.469) | none (b=-0.048, p=0.414) | negative (b=-0.160, p=0.0102) | none (b=-0.135, p=0.0551) | negative (b=-0.199, p=0.00834) |
-| EWY | DIA | foreign | negative (b=-0.184, p=2.29e-06) | negative (b=-0.142, p=0.00717) | negative (b=-0.135, p=0.00751) | negative (b=-0.110, p=0.026) | none (b=0.051, p=0.415) |
-| EWY | DIA | proxy | negative (b=-0.152, p=0.0275) | none (b=-0.141, p=0.0643) | negative (b=-0.246, p=0.00814) | none (b=-0.199, p=0.0698) | none (b=-0.233, p=0.0504) |
-| FLKR | us_basket | foreign | none | none | negative (b=-0.162, p=0.00688) | negative (b=-0.126, p=0.00601) | none (b=0.021, p=0.722) |
-| FLKR | us_basket | proxy | none | none | none (b=-0.021, p=0.85) | none (b=-0.124, p=0.136) | negative (b=-0.225, p=0.0193) |
-| FLKR | QQQ | foreign | none | none | negative (b=-0.133, p=0.00563) | negative (b=-0.109, p=0.00386) | none (b=0.000, p=0.993) |
-| FLKR | QQQ | proxy | none | none | none (b=-0.022, p=0.79) | none (b=-0.089, p=0.151) | negative (b=-0.179, p=0.015) |
-| FLKR | SPY | foreign | none | none | negative (b=-0.169, p=0.00921) | negative (b=-0.126, p=0.00837) | none (b=0.022, p=0.706) |
-| FLKR | SPY | proxy | none | none | none (b=-0.016, p=0.894) | none (b=-0.129, p=0.122) | negative (b=-0.237, p=0.0142) |
-| FLKR | DIA | foreign | none | none | negative (b=-0.167, p=0.0105) | negative (b=-0.110, p=0.026) | none (b=0.051, p=0.415) |
-| FLKR | DIA | proxy | none | none | none (b=-0.018, p=0.884) | none (b=-0.136, p=0.173) | none (b=-0.201, p=0.0854) |
-| KORU | us_basket | foreign | none | negative (b=-0.127, p=0.0143) | negative (b=-0.128, p=0.00418) | negative (b=-0.126, p=0.00601) | none (b=0.021, p=0.722) |
-| KORU | us_basket | proxy | none | none (b=0.157, p=0.487) | none (b=-0.486, p=0.0547) | none (b=-0.441, p=0.0516) | negative (b=-0.679, p=0.0154) |
-| KORU | QQQ | foreign | none | negative (b=-0.091, p=0.0331) | negative (b=-0.099, p=0.00396) | negative (b=-0.109, p=0.00386) | none (b=0.000, p=0.993) |
-| KORU | QQQ | proxy | none | none (b=0.209, p=0.316) | none (b=-0.362, p=0.0539) | none (b=-0.311, p=0.0687) | negative (b=-0.537, p=0.0125) |
-| KORU | DIA | foreign | none | negative (b=-0.135, p=0.0141) | negative (b=-0.135, p=0.00751) | negative (b=-0.110, p=0.026) | none (b=0.051, p=0.415) |
-| KORU | DIA | proxy | none | none (b=0.085, p=0.721) | none (b=-0.525, p=0.069) | none (b=-0.466, p=0.0815) | none (b=-0.617, p=0.0689) |
+| EWY | us_basket | foreign | negative (b=-0.214, p=7.61e-09) | negative (b=-0.116, p=0.0355) | negative (b=-0.152, p=0.00712) | negative (b=-0.143, p=0.00746) | none (b=0.032, p=0.636) |
+| EWY | us_basket | proxy | negative (b=-0.145, p=0.0338) | none (b=-0.099, p=0.191) | negative (b=-0.289, p=0.00469) | negative (b=-0.184, p=0.0427) | negative (b=-0.262, p=0.0217) |
+| EWY | QQQ | foreign | negative (b=-0.116, p=1.85e-06) | none (b=-0.077, p=0.0628) | negative (b=-0.121, p=0.00471) | negative (b=-0.122, p=0.00737) | none (b=0.012, p=0.817) |
+| EWY | QQQ | proxy | none (b=-0.021, p=0.639) | none (b=-0.046, p=0.469) | negative (b=-0.222, p=0.00305) | negative (b=-0.143, p=0.0444) | negative (b=-0.206, p=0.0193) |
+| EWY | SPY | foreign | negative (b=-0.244, p=6.01e-09) | negative (b=-0.128, p=0.028) | negative (b=-0.156, p=0.00852) | negative (b=-0.151, p=0.00764) | none (b=0.033, p=0.621) |
+| EWY | SPY | proxy | negative (b=-0.227, p=0.00306) | none (b=-0.125, p=0.11) | negative (b=-0.297, p=0.00798) | negative (b=-0.192, p=0.0372) | negative (b=-0.267, p=0.0195) |
+| KORU | SPY | foreign | none | negative (b=-0.124, p=0.0451) | negative (b=-0.156, p=0.00852) | negative (b=-0.151, p=0.00764) | none (b=0.033, p=0.621) |
+| KORU | SPY | proxy | none | none (b=0.174, p=0.471) | negative (b=-0.691, p=0.0437) | negative (b=-0.541, p=0.0415) | negative (b=-0.714, p=0.0282) |
+| EWY | DIA | foreign | negative (b=-0.275, p=9.19e-09) | negative (b=-0.132, p=0.034) | negative (b=-0.150, p=0.0166) | negative (b=-0.115, p=0.0301) | none (b=0.055, p=0.458) |
+| EWY | DIA | proxy | negative (b=-0.268, p=0.000893) | none (b=-0.127, p=0.128) | negative (b=-0.302, p=0.00911) | none (b=-0.180, p=0.0877) | none (b=-0.249, p=0.0724) |
+| FLKR | us_basket | foreign | none | none | negative (b=-0.165, p=0.0323) | negative (b=-0.143, p=0.00746) | none (b=0.032, p=0.636) |
+| FLKR | us_basket | proxy | none | none | none (b=-0.062, p=0.638) | none (b=-0.128, p=0.136) | negative (b=-0.239, p=0.0318) |
+| FLKR | QQQ | foreign | none | none | negative (b=-0.136, p=0.0269) | negative (b=-0.122, p=0.00737) | none (b=0.012, p=0.817) |
+| FLKR | QQQ | proxy | none | none | none (b=-0.064, p=0.517) | none (b=-0.098, p=0.125) | negative (b=-0.190, p=0.0268) |
+| FLKR | SPY | foreign | none | none | negative (b=-0.173, p=0.0411) | negative (b=-0.151, p=0.00764) | none (b=0.033, p=0.621) |
+| FLKR | SPY | proxy | none | none | none (b=-0.053, p=0.722) | none (b=-0.139, p=0.123) | negative (b=-0.244, p=0.0289) |
+| FLKR | DIA | foreign | none | none | negative (b=-0.168, p=0.04) | negative (b=-0.115, p=0.0301) | none (b=0.055, p=0.458) |
+| FLKR | DIA | proxy | none | none | none (b=-0.054, p=0.713) | none (b=-0.123, p=0.23) | none (b=-0.224, p=0.0977) |
+| KORU | us_basket | foreign | none | none (b=-0.112, p=0.0525) | negative (b=-0.152, p=0.00712) | negative (b=-0.143, p=0.00746) | none (b=0.032, p=0.636) |
+| KORU | us_basket | proxy | none | none (b=0.255, p=0.311) | negative (b=-0.691, p=0.0271) | none (b=-0.470, p=0.0518) | negative (b=-0.701, p=0.0305) |
+| KORU | QQQ | foreign | none | none (b=-0.078, p=0.0731) | negative (b=-0.121, p=0.00471) | negative (b=-0.122, p=0.00737) | none (b=0.012, p=0.817) |
+| KORU | QQQ | proxy | none | none (b=0.313, p=0.187) | negative (b=-0.556, p=0.0139) | none (b=-0.344, p=0.058) | negative (b=-0.555, p=0.0264) |
+| KORU | DIA | foreign | none | none (b=-0.125, p=0.057) | negative (b=-0.150, p=0.0166) | negative (b=-0.115, p=0.0301) | none (b=0.055, p=0.458) |
+| KORU | DIA | proxy | none | none (b=0.185, p=0.479) | none (b=-0.695, p=0.0536) | none (b=-0.439, p=0.116) | none (b=-0.662, p=0.0924) |
 
 ### Taiwan
 
 | Proxy | Cause | Target | pre-2013 | 2013-2015 | 2016-2018 | 2019-2022 | 2023-2026 |
 |---|---|---|---|---|---|---|---|
-| EWT | DIA | foreign | negative (b=-0.174, p=4.62e-10) | none (b=0.084, p=0.143) | positive (b=0.164, p=0.000541) | positive (b=0.141, p=6.46e-05) | positive (b=0.360, p=5.59e-08) |
-| EWT | DIA | proxy | negative (b=-0.190, p=0.000951) | none (b=-0.075, p=0.382) | negative (b=-0.164, p=0.0193) | negative (b=-0.183, p=0.0261) | none (b=-0.190, p=0.149) |
-| EWT | us_basket | foreign | negative (b=-0.154, p=9.45e-10) | none (b=0.096, p=0.1) | positive (b=0.168, p=0.000146) | positive (b=0.128, p=3.4e-05) | positive (b=0.352, p=1.86e-11) |
-| EWT | us_basket | proxy | negative (b=-0.134, p=0.00619) | none (b=-0.025, p=0.765) | negative (b=-0.138, p=0.0388) | negative (b=-0.150, p=0.0304) | none (b=-0.183, p=0.101) |
-| EWT | SPY | foreign | negative (b=-0.166, p=3.08e-10) | none (b=0.074, p=0.155) | positive (b=0.173, p=0.000341) | positive (b=0.134, p=2.87e-05) | positive (b=0.356, p=9.96e-12) |
-| EWT | SPY | proxy | negative (b=-0.180, p=0.000737) | none (b=-0.057, p=0.476) | negative (b=-0.160, p=0.0254) | negative (b=-0.156, p=0.023) | none (b=-0.190, p=0.0969) |
-| EWT | QQQ | foreign | negative (b=-0.097, p=6.25e-07) | none (b=0.101, p=0.071) | positive (b=0.134, p=8.86e-05) | positive (b=0.092, p=0.000222) | positive (b=0.267, p=9.48e-11) |
-| EWT | QQQ | proxy | none (b=-0.054, p=0.119) | none (b=0.032, p=0.66) | none (b=-0.084, p=0.115) | none (b=-0.098, p=0.061) | none (b=-0.134, p=0.103) |
+| EWT | DIA | foreign | negative (b=-0.247, p=4.64e-15) | none (b=0.061, p=0.251) | positive (b=0.158, p=0.00776) | positive (b=0.126, p=0.000673) | positive (b=0.359, p=7.61e-07) |
+| EWT | DIA | proxy | negative (b=-0.292, p=6.7e-06) | none (b=-0.120, p=0.182) | negative (b=-0.256, p=0.00149) | negative (b=-0.180, p=0.0343) | negative (b=-0.288, p=0.0427) |
+| EWT | us_basket | foreign | negative (b=-0.205, p=1.69e-13) | none (b=0.077, p=0.154) | positive (b=0.170, p=0.00227) | positive (b=0.108, p=0.00155) | positive (b=0.350, p=1.25e-09) |
+| EWT | us_basket | proxy | negative (b=-0.216, p=0.000104) | none (b=-0.060, p=0.488) | negative (b=-0.233, p=0.00262) | negative (b=-0.174, p=0.0174) | negative (b=-0.270, p=0.0241) |
+| EWT | QQQ | foreign | negative (b=-0.121, p=3e-08) | none (b=0.094, p=0.0795) | positive (b=0.145, p=0.000706) | positive (b=0.074, p=0.0085) | positive (b=0.265, p=2.97e-08) |
+| EWT | QQQ | proxy | negative (b=-0.100, p=0.0101) | none (b=0.015, p=0.851) | negative (b=-0.155, p=0.0128) | negative (b=-0.127, p=0.0232) | negative (b=-0.195, p=0.0372) |
+| EWT | SPY | foreign | negative (b=-0.228, p=2.86e-15) | none (b=0.048, p=0.336) | positive (b=0.169, p=0.00597) | positive (b=0.109, p=0.0028) | positive (b=0.351, p=7.52e-10) |
+| EWT | SPY | proxy | negative (b=-0.276, p=5.17e-06) | none (b=-0.101, p=0.233) | negative (b=-0.267, p=0.00126) | negative (b=-0.183, p=0.0128) | negative (b=-0.278, p=0.0201) |
 
 ## Detector Update
 
