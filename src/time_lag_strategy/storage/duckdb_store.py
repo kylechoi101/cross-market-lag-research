@@ -66,6 +66,7 @@ class MarketDataStore:
             self.read_table(table_name) if self.table_exists(table_name) else pd.DataFrame()
         )
         combined = pd.concat([existing, frame], ignore_index=True)
+        combined = self._normalize_upsert_key_types(combined, key_columns)
         combined = combined.drop_duplicates(subset=key_columns, keep="last")
         return self.write_table(table_name, combined)
 
@@ -87,3 +88,17 @@ class MarketDataStore:
     def _validate_table_name(table_name: str) -> None:
         if table_name not in CORE_TABLES:
             raise ValueError(f"unsupported core table: {table_name}")
+
+    @staticmethod
+    def _normalize_upsert_key_types(
+        frame: pd.DataFrame,
+        key_columns: list[str],
+    ) -> pd.DataFrame:
+        out = frame.copy()
+        if "session_date" not in key_columns or "session_date" not in out.columns:
+            return out
+        converted = pd.to_datetime(out["session_date"], errors="coerce")
+        original_non_null = out["session_date"].notna()
+        if converted.notna().sum() == original_non_null.sum():
+            out["session_date"] = converted.dt.normalize()
+        return out
