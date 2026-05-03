@@ -14,6 +14,7 @@ try:
         WindowResult,
         apply_clean_overnight_filter,
         build_pair_frame,
+        ensure_daily_prices_for_symbols,
         signed_hac,
         window_dict,
     )
@@ -22,11 +23,14 @@ except ModuleNotFoundError:
         WindowResult,
         apply_clean_overnight_filter,
         build_pair_frame,
+        ensure_daily_prices_for_symbols,
         signed_hac,
         window_dict,
     )
 from time_lag_strategy.pipeline import ForeignMarket, load_universe
+from time_lag_strategy.pipeline.cause_universe import load_cause_symbols
 from time_lag_strategy.pipeline.settings_loader import load_settings
+from time_lag_strategy.storage.duckdb_store import MarketDataStore
 
 
 @dataclass(frozen=True)
@@ -88,6 +92,15 @@ def main() -> None:
     parser.add_argument("--focus-end", default="2022-12-31")
     parser.add_argument("--output", default="docs/time_binned_coupling_report.md")
     parser.add_argument(
+        "--cause-symbols",
+        help="Optional grouped TOML file of A-side cause symbols to scan instead of US index causes.",
+    )
+    parser.add_argument(
+        "--fetch-missing-causes",
+        action="store_true",
+        help="Download missing daily rows for cause symbols into daily_prices before scanning.",
+    )
+    parser.add_argument(
         "--include-weekend-gaps",
         action="store_true",
         help="Include Friday/weekend and holiday-gap labels instead of clean overnight labels only.",
@@ -102,11 +115,27 @@ def main() -> None:
 
     focus_start = pd.Timestamp(args.focus_start).date()
     focus_end = pd.Timestamp(args.focus_end).date()
-    daily_prices = pd.read_parquet(daily_path)
+    cause_symbols = (
+        load_cause_symbols(args.cause_symbols)
+        if args.cause_symbols
+        else None
+    )
+    if args.fetch_missing_causes and cause_symbols:
+        store = MarketDataStore(settings.storage.database_path, settings.storage.parquet_dir)
+        daily_prices = store.read_table("daily_prices")
+        daily_prices = ensure_daily_prices_for_symbols(
+            daily_prices=daily_prices,
+            symbols=cause_symbols,
+            period=settings.data.daily_history_period,
+            store=store,
+        )
+    else:
+        daily_prices = pd.read_parquet(daily_path)
     analyses = scan_universe(
         daily_prices=daily_prices,
         markets=universe.markets,
         us_symbols=universe.us_feature_symbols,
+        cause_symbols=cause_symbols,
         focus_start=focus_start,
         focus_end=focus_end,
         clean_overnight=not args.include_weekend_gaps,
@@ -119,6 +148,7 @@ def main() -> None:
         focus_end=focus_end,
         analyses=analyses,
         clean_overnight=not args.include_weekend_gaps,
+        cause_symbols_path=args.cause_symbols,
     )
     output_path = Path(args.output)
     output_path.parent.mkdir(parents=True, exist_ok=True)
@@ -252,9 +282,10 @@ def scan_universe(
     us_symbols: list[str],
     focus_start: object,
     focus_end: object,
+    cause_symbols: list[str] | None = None,
     clean_overnight: bool = True,
 ) -> list[TimeBinnedPairAnalysis]:
-    causes = ["us_basket", *us_symbols]
+    causes = cause_symbols if cause_symbols is not None else ["us_basket", *us_symbols]
     analyses: list[TimeBinnedPairAnalysis] = []
     for market in markets:
         for proxy_symbol in market.proxies:
@@ -370,6 +401,7 @@ def render_markdown(
     focus_end: object,
     analyses: list[TimeBinnedPairAnalysis],
     clean_overnight: bool,
+    cause_symbols_path: str | None = None,
 ) -> str:
     ranked = sorted(analyses, key=lambda item: item.regime_score, reverse=True)
     lines = [
@@ -382,6 +414,7 @@ def render_markdown(
         f"- Daily data: `{daily_path}`",
         f"- Focus period: {focus_start} to {focus_end}",
         f"- Clean overnight filter: {'on' if clean_overnight else 'off'}",
+        f"- Cause symbols: `{cause_symbols_path}`" if cause_symbols_path else "- Cause symbols: broad US index causes",
         f"- Candidate analyses: {len(analyses)}",
         "",
         "## Bottom Line",

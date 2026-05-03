@@ -6,7 +6,9 @@ from scripts.scan_signed_couplings import (
     build_pair_frame,
     classify_direction,
     longest_streak,
+    scan_universe,
 )
+from time_lag_strategy.pipeline import ForeignMarket
 
 
 def test_classify_direction_requires_significance_and_matching_ic():
@@ -149,3 +151,41 @@ def test_apply_clean_overnight_filter_excludes_weekends_and_holiday_gaps():
     filtered = apply_clean_overnight_filter(frame)
 
     assert filtered["cause_return"].tolist() == [1.0, 2.0]
+
+
+def test_scan_universe_accepts_custom_cause_symbols():
+    dates = pd.bdate_range("2026-01-05", periods=12)
+    rows = []
+    for index, date in enumerate(dates):
+        for symbol, base in {"SMH": 100.0, "^KS11": 1000.0, "EWY": 50.0}.items():
+            rows.append(
+                {
+                    "session_date": date.date(),
+                    "symbol": symbol,
+                    "open": base + index,
+                    "high": base + index + 2.0,
+                    "low": base + index - 1.0,
+                    "close": base + index + 1.0,
+                    "volume": 1000.0,
+                }
+            )
+    market = ForeignMarket(
+        name="Korea",
+        timezone="Asia/Seoul",
+        foreign_symbol="^KS11",
+        proxies=["EWY"],
+        leveraged_proxies=[],
+        fx_proxy="",
+    )
+
+    results = scan_universe(
+        daily_prices=pd.DataFrame(rows),
+        markets=[market],
+        us_symbols=["QQQ"],
+        cause_symbols=["SMH"],
+        window=5,
+        step=1,
+        clean_overnight=False,
+    )
+
+    assert [item.cause for item in results] == ["SMH"]

@@ -11,8 +11,14 @@ import numpy as np
 import pandas as pd
 import statsmodels.api as sm
 
+from time_lag_strategy.data.yfinance_provider import (
+    YFinanceDailyRequest,
+    YFinanceProvider,
+)
 from time_lag_strategy.pipeline import ForeignMarket, load_universe
+from time_lag_strategy.pipeline.cause_universe import load_cause_symbols
 from time_lag_strategy.pipeline.settings_loader import load_settings
+from time_lag_strategy.storage.duckdb_store import MarketDataStore
 
 
 @dataclass(frozen=True)
@@ -55,6 +61,15 @@ def main() -> None:
     parser.add_argument("--step", type=int, default=21)
     parser.add_argument("--output", default="docs/signed_coupling_candidates.md")
     parser.add_argument(
+        "--cause-symbols",
+        help="Optional grouped TOML file of A-side cause symbols to scan instead of US index causes.",
+    )
+    parser.add_argument(
+        "--fetch-missing-causes",
+        action="store_true",
+        help="Download missing daily rows for cause symbols into daily_prices before scanning.",
+    )
+    parser.add_argument(
         "--include-weekend-gaps",
         action="store_true",
         help="Include Friday/weekend and holiday-gap labels instead of clean overnight labels only.",
@@ -67,11 +82,28 @@ def main() -> None:
     if not daily_path.exists():
         raise SystemExit(f"daily price cache not found: {daily_path}")
 
-    daily_prices = pd.read_parquet(daily_path)
+    cause_symbols = (
+        load_cause_symbols(args.cause_symbols)
+        if args.cause_symbols
+        else None
+    )
+    if args.fetch_missing_causes and cause_symbols:
+        store = MarketDataStore(settings.storage.database_path, settings.storage.parquet_dir)
+        daily_prices = store.read_table("daily_prices")
+        daily_prices = ensure_daily_prices_for_symbols(
+            daily_prices=daily_prices,
+            symbols=cause_symbols,
+            period=settings.data.daily_history_period,
+            store=store,
+        )
+    else:
+        daily_prices = pd.read_parquet(daily_path)
+
     analyses = scan_universe(
         daily_prices=daily_prices,
         markets=universe.markets,
         us_symbols=universe.us_feature_symbols,
+        cause_symbols=cause_symbols,
         window=args.window,
         step=args.step,
         clean_overnight=not args.include_weekend_gaps,
@@ -84,6 +116,7 @@ def main() -> None:
         step=args.step,
         analyses=analyses,
         clean_overnight=not args.include_weekend_gaps,
+        cause_symbols_path=args.cause_symbols,
     )
 
     output_path = Path(args.output)
@@ -207,6 +240,26 @@ def apply_clean_overnight_filter(frame: pd.DataFrame) -> pd.DataFrame:
     return out[mask].reset_index(drop=True)
 
 
+def ensure_daily_prices_for_symbols(
+    *,
+    daily_prices: pd.DataFrame,
+    symbols: list[str],
+    period: str,
+    store: MarketDataStore,
+) -> pd.DataFrame:
+    existing = set(daily_prices["symbol"]) if "symbol" in daily_prices.columns else set()
+    missing = [symbol for symbol in symbols if symbol not in existing]
+    if not missing:
+        return daily_prices
+    provider = YFinanceProvider()
+    fetched = provider.download_daily_prices(
+        YFinanceDailyRequest(symbols=missing, period=period)
+    )
+    if not fetched.empty:
+        store.upsert_table("daily_prices", fetched, key_columns=["symbol", "session_date"])
+    return store.read_table("daily_prices")
+
+
 def scan_universe(
     *,
     daily_prices: pd.DataFrame,
@@ -214,9 +267,10 @@ def scan_universe(
     us_symbols: list[str],
     window: int,
     step: int,
+    cause_symbols: list[str] | None = None,
     clean_overnight: bool = True,
 ) -> list[PairAnalysis]:
-    causes = ["us_basket", *us_symbols]
+    causes = cause_symbols if cause_symbols is not None else ["us_basket", *us_symbols]
     analyses: list[PairAnalysis] = []
     for market in markets:
         for proxy_symbol in market.proxies:
@@ -426,6 +480,7 @@ def render_markdown(
     step: int,
     analyses: list[PairAnalysis],
     clean_overnight: bool,
+    cause_symbols_path: str | None = None,
 ) -> str:
     ranked = sorted(
         analyses,
@@ -451,6 +506,7 @@ def render_markdown(
         f"- Rolling window: {window} trading days",
         f"- Step: {step} trading days",
         f"- Clean overnight filter: {'on' if clean_overnight else 'off'}",
+        f"- Cause symbols: `{cause_symbols_path}`" if cause_symbols_path else "- Cause symbols: broad US index causes",
         f"- Candidate analyses: {len(analyses)}",
         "",
         "## Bottom Line",

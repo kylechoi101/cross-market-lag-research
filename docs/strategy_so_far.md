@@ -46,12 +46,26 @@ when the foreign index and proxy ETF agree in the same negative direction.
 
 ## Candidate Universe
 
-US causes:
+Core US causes:
 
 - equal-weighted `us_basket` of `QQQ`, `SPY`, `DIA`
 - `QQQ`
 - `SPY`
 - `DIA`
+
+Expanded US industry causes live in `config/us_industry_causes.toml` and are
+research-only candidates:
+
+- semiconductors: `SMH`, `SOXX`
+- autos and mobility: `CARZ`, `DRIV`
+- food, beverage, and agriculture: `PBJ`, `FTXG`, `MOO`
+- software, cloud, and cybersecurity: `IGV`, `SKYY`, `HACK`
+- biotech and medical devices: `IBB`, `XBI`, `IHI`
+- energy and clean energy: `XLE`, `OIH`, `TAN`, `ICLN`
+- materials, mining, copper, and rare earths: `XME`, `PICK`, `COPX`, `REMX`
+- industrials, aerospace, and transport: `XLI`, `ITA`, `XAR`, `IYT`
+- financials and banks: `XLF`, `KRE`, `KBE`
+- consumer discretionary, staples, and retail: `XLY`, `XLP`, `XRT`
 
 Asia markets and proxies:
 
@@ -81,6 +95,8 @@ foreign and proxy agreement.
 
 With the clean overnight filter on:
 
+Core US index causes:
+
 - Full-history signed agreements: `23 / 44`
 - Latest rolling-window signed agreements: `0 / 44`
 - 2019-2022 signed agreements: `4 / 44`
@@ -96,6 +112,31 @@ The 2019-2022 clean overnight agreements are Korea-focused:
 This supports the idea that Korea had a real historical negative coupling
 episode, but it does not currently justify a live signal because latest-window
 foreign/proxy agreement is still absent.
+
+Expanded US industry ETF causes:
+
+- Candidate analyses: `341`
+- Full-history signed agreements: `55 / 341`
+- Latest rolling-window signed agreements: `0 / 341`
+- 2019-2022 signed agreements: `8 / 341`
+- 2019-2021 detect, then 2022 confirm agreements: `0 / 341`
+
+The strongest full-history industry agreements are mostly negative China/Hong
+Kong, Taiwan, and Korea relationships versus US financials, health care,
+industrials, software, semiconductors, energy, and staples. None are current
+live candidates because the latest rolling window does not show matching
+foreign/proxy agreement.
+
+The 2019-2022 industry agreements are also negative:
+
+- India `INDA` or `EPI` with `FTXG` or `XLP`, flagged as alignment risk.
+- Korea `FLKR` with `XLP`.
+- Korea `EWY` with `IHI` or `XLP`.
+- Korea `KORU` with `XLP`.
+
+The industry sweep broadens the historical evidence but does not change the
+current trading answer: no expanded pair is promoted unless the latest regime
+confirms both the foreign index and tradable proxy in the same signed direction.
 
 ## Detector Update
 

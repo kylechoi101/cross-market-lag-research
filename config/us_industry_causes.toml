@@ -1,0 +1,39 @@
+[[groups]]
+name = "Semiconductors"
+symbols = ["SMH", "SOXX"]
+
+[[groups]]
+name = "Autos and Mobility"
+symbols = ["CARZ", "DRIV"]
+
+[[groups]]
+name = "Food Beverage Agriculture"
+symbols = ["PBJ", "FTXG", "MOO"]
+
+[[groups]]
+name = "Software Cloud Cybersecurity"
+symbols = ["IGV", "SKYY", "HACK"]
+
+[[groups]]
+name = "Biotech Medical Devices"
+symbols = ["IBB", "XBI", "IHI"]
+
+[[groups]]
+name = "Energy Oil Services Clean Energy"
+symbols = ["XLE", "OIH", "TAN", "ICLN"]
+
+[[groups]]
+name = "Materials Mining Copper Rare Earths"
+symbols = ["XME", "PICK", "COPX", "REMX"]
+
+[[groups]]
+name = "Industrials Aerospace Transport"
+symbols = ["XLI", "ITA", "XAR", "IYT"]
+
+[[groups]]
+name = "Financials Banks"
+symbols = ["XLF", "KRE", "KBE"]
+
+[[groups]]
+name = "Consumer Retail Staples"
+symbols = ["XLY", "XLP", "XRT"]
