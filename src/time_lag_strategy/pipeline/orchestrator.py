@@ -1169,9 +1169,12 @@ def _build_events(
     )
 
     # Persist
-    store.write_table("features_a_t", tables.features_a_t)
-    store.write_table("labels_b_t_plus_1", tables.labels_b_t_plus_1)
-    store.write_table("labels_t_t_plus_1", tables.labels_t_t_plus_1)
+    if not tables.features_a_t.empty:
+        store.write_table("features_a_t", tables.features_a_t)
+    if not tables.labels_b_t_plus_1.empty and not tables.labels_b_t_plus_1.columns.empty:
+        store.write_table("labels_b_t_plus_1", tables.labels_b_t_plus_1)
+    if not tables.labels_t_t_plus_1.empty:
+        store.write_table("labels_t_t_plus_1", tables.labels_t_t_plus_1)
 
     return tables.features_a_t, tables.labels_b_t_plus_1, tables.labels_t_t_plus_1
 

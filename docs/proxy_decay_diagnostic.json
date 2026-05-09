@@ -1,0 +1,370 @@
+{
+  "Japan \u2192 UK": {
+    "cause": "^N225",
+    "cause_name": "Japan",
+    "target_index": "^FTSE",
+    "target_name": "UK",
+    "lead_hours": 1.0,
+    "index": {
+      "symbol": "^FTSE",
+      "windows": 458,
+      "positive_sig": 15,
+      "negative_sig": 67,
+      "median_ic": -0.045616518920381086,
+      "mean_ic": -0.04260208651945069,
+      "latest_ic": -0.04533093004367349,
+      "latest_p": 0.5735235386174669,
+      "latest_direction": "none"
+    },
+    "proxies": [
+      {
+        "symbol": "EWU",
+        "windows": 316,
+        "positive_sig": 0,
+        "negative_sig": 0,
+        "median_ic": 0.0023953512781841853,
+        "mean_ic": 0.013153972147440386,
+        "latest_ic": 0.1049842176674767,
+        "latest_p": 0.25896307872814006,
+        "latest_direction": "none",
+        "transmission_ratio": 0.052510610955759755
+      }
+    ]
+  },
+  "Australia \u2192 UK": {
+    "cause": "^AXJO",
+    "cause_name": "Australia",
+    "target_index": "^FTSE",
+    "target_name": "UK",
+    "lead_hours": 1.0,
+    "index": {
+      "symbol": "^FTSE",
+      "windows": 374,
+      "positive_sig": 1,
+      "negative_sig": 40,
+      "median_ic": -0.035830114834937865,
+      "mean_ic": -0.03389514601960496,
+      "latest_ic": -0.0008895574344498367,
+      "latest_p": 0.9880665203711302,
+      "latest_direction": "none"
+    },
+    "proxies": [
+      {
+        "symbol": "EWU",
+        "windows": 330,
+        "positive_sig": 2,
+        "negative_sig": 3,
+        "median_ic": -0.024072729825298303,
+        "mean_ic": -0.02153558706213581,
+        "latest_ic": 0.14931489693744865,
+        "latest_p": 0.08241564419065459,
+        "latest_direction": "none",
+        "transmission_ratio": 0.6718574566728722
+      }
+    ]
+  },
+  "US \u2192 UK": {
+    "cause": "^GSPC",
+    "cause_name": "US",
+    "target_index": "^FTSE",
+    "target_name": "UK",
+    "lead_hours": 11.0,
+    "index": {
+      "symbol": "^FTSE",
+      "windows": 475,
+      "positive_sig": 447,
+      "negative_sig": 0,
+      "median_ic": 0.24998212851472337,
+      "mean_ic": 0.24567075821362214,
+      "latest_ic": 0.2999797226305789,
+      "latest_p": 0.011130408680615395,
+      "latest_direction": "positive"
+    },
+    "proxies": [
+      {
+        "symbol": "EWU",
+        "windows": 338,
+        "positive_sig": 6,
+        "negative_sig": 50,
+        "median_ic": -0.015637046909333336,
+        "mean_ic": -0.03414187708752181,
+        "latest_ic": 1.8611725194979292e-05,
+        "latest_p": 0.9998603177418305,
+        "latest_direction": "none",
+        "transmission_ratio": 0.06255265927305019
+      }
+    ]
+  },
+  "France \u2192 Japan": {
+    "cause": "^FCHI",
+    "cause_name": "France",
+    "target_index": "^N225",
+    "target_name": "Japan",
+    "lead_hours": 8.5,
+    "index": {
+      "symbol": "^N225",
+      "windows": 389,
+      "positive_sig": 345,
+      "negative_sig": 0,
+      "median_ic": 0.3168151880742801,
+      "mean_ic": 0.29279660410145075,
+      "latest_ic": 0.14351265400800545,
+      "latest_p": 0.12498607742446667,
+      "latest_direction": "none"
+    },
+    "proxies": [
+      {
+        "symbol": "EWJ",
+        "windows": 333,
+        "positive_sig": 21,
+        "negative_sig": 38,
+        "median_ic": 0.0034444697769097413,
+        "mean_ic": -0.008034946542977397,
+        "latest_ic": 0.0448914889374251,
+        "latest_p": 0.5857505695971763,
+        "latest_direction": "none",
+        "transmission_ratio": 0.01087217376744626
+      },
+      {
+        "symbol": "DXJ",
+        "windows": 212,
+        "positive_sig": 0,
+        "negative_sig": 41,
+        "median_ic": -0.03331686080400317,
+        "mean_ic": -0.03793151650470116,
+        "latest_ic": 0.07847580314366268,
+        "latest_p": 0.3910358926091708,
+        "latest_direction": "none",
+        "transmission_ratio": 0.10516181691450897
+      }
+    ]
+  },
+  "France \u2192 Australia": {
+    "cause": "^FCHI",
+    "cause_name": "France",
+    "target_index": "^AXJO",
+    "target_name": "Australia",
+    "lead_hours": 8.5,
+    "index": {
+      "symbol": "^AXJO",
+      "windows": 375,
+      "positive_sig": 350,
+      "negative_sig": 0,
+      "median_ic": 0.3679499084685468,
+      "mean_ic": 0.3453177195172045,
+      "latest_ic": 0.21077682366771022,
+      "latest_p": 0.017426782491699846,
+      "latest_direction": "positive"
+    },
+    "proxies": [
+      {
+        "symbol": "EWA",
+        "windows": 333,
+        "positive_sig": 57,
+        "negative_sig": 47,
+        "median_ic": 0.006897716672503848,
+        "mean_ic": 0.0005925265680792793,
+        "latest_ic": 0.08078471724094072,
+        "latest_p": 0.41480952432039486,
+        "latest_direction": "none",
+        "transmission_ratio": 0.018746347026455314
+      }
+    ]
+  },
+  "Germany \u2192 Australia": {
+    "cause": "^GDAXI",
+    "cause_name": "Germany",
+    "target_index": "^AXJO",
+    "target_name": "Australia",
+    "lead_hours": 8.5,
+    "index": {
+      "symbol": "^AXJO",
+      "windows": 374,
+      "positive_sig": 350,
+      "negative_sig": 0,
+      "median_ic": 0.38140699162076264,
+      "mean_ic": 0.3615774456277301,
+      "latest_ic": 0.25419294736265147,
+      "latest_p": 0.004415781314438506,
+      "latest_direction": "positive"
+    },
+    "proxies": [
+      {
+        "symbol": "EWA",
+        "windows": 331,
+        "positive_sig": 53,
+        "negative_sig": 22,
+        "median_ic": -0.006455235083064923,
+        "mean_ic": -0.00025389523279381924,
+        "latest_ic": 0.08943805153185555,
+        "latest_p": 0.3397836424092152,
+        "latest_direction": "none",
+        "transmission_ratio": 0.01692479483827459
+      }
+    ]
+  },
+  "US \u2192 Australia": {
+    "cause": "^GSPC",
+    "cause_name": "US",
+    "target_index": "^AXJO",
+    "target_name": "Australia",
+    "lead_hours": 4.0,
+    "index": {
+      "symbol": "^AXJO",
+      "windows": 369,
+      "positive_sig": 345,
+      "negative_sig": 0,
+      "median_ic": 0.5269194314868443,
+      "mean_ic": 0.4988893197926792,
+      "latest_ic": 0.5668416736389157,
+      "latest_p": 1.1586916516261092e-37,
+      "latest_direction": "positive"
+    },
+    "proxies": [
+      {
+        "symbol": "EWA",
+        "windows": 338,
+        "positive_sig": 33,
+        "negative_sig": 56,
+        "median_ic": -0.011238261498820689,
+        "mean_ic": -0.025038351826620602,
+        "latest_ic": -0.011220612082968137,
+        "latest_p": 0.889913437455825,
+        "latest_direction": "none",
+        "transmission_ratio": 0.021328235072122743
+      }
+    ]
+  },
+  "US \u2192 Japan": {
+    "cause": "^GSPC",
+    "cause_name": "US",
+    "target_index": "^N225",
+    "target_name": "Japan",
+    "lead_hours": 4.0,
+    "index": {
+      "symbol": "^N225",
+      "windows": 670,
+      "positive_sig": 604,
+      "negative_sig": 0,
+      "median_ic": 0.3449674488966076,
+      "mean_ic": 0.325588476199492,
+      "latest_ic": 0.48909108571294246,
+      "latest_p": 2.5743073704864746e-21,
+      "latest_direction": "positive"
+    },
+    "proxies": [
+      {
+        "symbol": "EWJ",
+        "windows": 338,
+        "positive_sig": 0,
+        "negative_sig": 110,
+        "median_ic": -0.07824663377499269,
+        "mean_ic": -0.0791723169468905,
+        "latest_ic": -0.08899912099165437,
+        "latest_p": 0.167350646140902,
+        "latest_direction": "none",
+        "transmission_ratio": 0.2268232380338137
+      },
+      {
+        "symbol": "DXJ",
+        "windows": 215,
+        "positive_sig": 0,
+        "negative_sig": 56,
+        "median_ic": -0.05299803494098763,
+        "mean_ic": -0.07737496382431407,
+        "latest_ic": -0.12822060225830156,
+        "latest_p": 0.09894100020051323,
+        "latest_direction": "none",
+        "transmission_ratio": 0.15363198791800212
+      }
+    ]
+  },
+  "Australia \u2192 Eurozone": {
+    "cause": "^AXJO",
+    "cause_name": "Australia",
+    "target_index": "^STOXX50E",
+    "target_name": "Eurozone",
+    "lead_hours": 1.0,
+    "index": {
+      "symbol": "^STOXX50E",
+      "windows": 201,
+      "positive_sig": 0,
+      "negative_sig": 1,
+      "median_ic": -0.03008850415691102,
+      "mean_ic": -0.024832164045337897,
+      "latest_ic": -0.06678192070383263,
+      "latest_p": 0.23084818970129084,
+      "latest_direction": "none"
+    },
+    "proxies": [
+      {
+        "symbol": "FEZ",
+        "windows": 252,
+        "positive_sig": 2,
+        "negative_sig": 10,
+        "median_ic": -0.01901574564441605,
+        "mean_ic": -0.025148311475323152,
+        "latest_ic": 0.08922127236531162,
+        "latest_p": 0.3185226155504691,
+        "latest_direction": "none",
+        "transmission_ratio": 0.6319937191044549
+      },
+      {
+        "symbol": "EZU",
+        "windows": 278,
+        "positive_sig": 0,
+        "negative_sig": 1,
+        "median_ic": -0.023885105102600595,
+        "mean_ic": -0.023657969762004932,
+        "latest_ic": 0.10231174827735061,
+        "latest_p": 0.267328051353265,
+        "latest_direction": "none",
+        "transmission_ratio": 0.793828266704127
+      }
+    ]
+  },
+  "Japan \u2192 Eurozone": {
+    "cause": "^N225",
+    "cause_name": "Japan",
+    "target_index": "^STOXX50E",
+    "target_name": "Eurozone",
+    "lead_hours": 1.0,
+    "index": {
+      "symbol": "^STOXX50E",
+      "windows": 191,
+      "positive_sig": 17,
+      "negative_sig": 3,
+      "median_ic": -0.02118765635955167,
+      "mean_ic": 0.0023249154633298483,
+      "latest_ic": -0.10693994032546172,
+      "latest_p": 0.15325155050005143,
+      "latest_direction": "none"
+    },
+    "proxies": [
+      {
+        "symbol": "FEZ",
+        "windows": 241,
+        "positive_sig": 5,
+        "negative_sig": 0,
+        "median_ic": -2.409569670216524e-05,
+        "mean_ic": 0.015081579340697072,
+        "latest_ic": 0.07866145694359705,
+        "latest_p": 0.4127564587744087,
+        "latest_direction": "none",
+        "transmission_ratio": 0.0011372516286494608
+      },
+      {
+        "symbol": "EZU",
+        "windows": 267,
+        "positive_sig": 2,
+        "negative_sig": 0,
+        "median_ic": -0.0009763363261325401,
+        "mean_ic": 0.014377188447407218,
+        "latest_ic": 0.07882745870667192,
+        "latest_p": 0.42053784902800495,
+        "latest_direction": "none",
+        "transmission_ratio": 0.04608043049048202
+      }
+    ]
+  }
+}

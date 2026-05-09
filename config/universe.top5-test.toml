@@ -1,0 +1,71 @@
+# Top 5 tradable flows from global scan for focused research pipeline.
+#
+# Selected based on: strongest index-on-index coupling with latest-window
+# confirmation and positive-only rolling windows. The goal is to determine
+# whether proxy ETF coupling survives the full validation gauntlet.
+
+[[markets]]
+name = "US"
+region = "Americas"
+timezone = "America/New_York"
+primary_index = "^GSPC"
+local_open = "09:30"
+local_close = "16:00"
+foreign_listed_proxies = []
+us_listed_proxies = ["SPY", "QQQ", "DIA"]
+fx_proxy = ""
+
+[[markets]]
+name = "Japan"
+region = "Asia"
+timezone = "Asia/Tokyo"
+primary_index = "^N225"
+local_open = "09:00"
+local_close = "15:00"
+foreign_listed_proxies = []
+us_listed_proxies = ["EWJ", "DXJ"]
+fx_proxy = "JPY=X"
+
+[[markets]]
+name = "Australia"
+region = "Asia"
+timezone = "Australia/Sydney"
+primary_index = "^AXJO"
+local_open = "10:00"
+local_close = "16:00"
+foreign_listed_proxies = []
+us_listed_proxies = ["EWA"]
+fx_proxy = "AUD=X"
+
+[[markets]]
+name = "UK"
+region = "Europe"
+timezone = "Europe/London"
+primary_index = "^FTSE"
+local_open = "08:00"
+local_close = "16:30"
+foreign_listed_proxies = []
+us_listed_proxies = ["EWU"]
+fx_proxy = "GBP=X"
+
+[[markets]]
+name = "Germany"
+region = "Europe"
+timezone = "Europe/Berlin"
+primary_index = "^GDAXI"
+local_open = "09:00"
+local_close = "17:30"
+foreign_listed_proxies = []
+us_listed_proxies = ["EWG"]
+fx_proxy = "EUR=X"
+
+[[markets]]
+name = "France"
+region = "Europe"
+timezone = "Europe/Paris"
+primary_index = "^FCHI"
+local_open = "09:00"
+local_close = "17:30"
+foreign_listed_proxies = []
+us_listed_proxies = ["EWQ"]
+fx_proxy = "EUR=X"

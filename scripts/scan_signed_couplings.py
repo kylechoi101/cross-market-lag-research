@@ -4,12 +4,9 @@ import argparse
 import json
 from bisect import bisect_right
 from dataclasses import dataclass
-from datetime import timedelta
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
-import statsmodels.api as sm
 
 from time_lag_strategy.data.yfinance_provider import (
     YFinanceDailyRequest,
@@ -18,21 +15,16 @@ from time_lag_strategy.data.yfinance_provider import (
 from time_lag_strategy.pipeline import ForeignMarket, load_universe
 from time_lag_strategy.pipeline.cause_universe import load_cause_symbols
 from time_lag_strategy.pipeline.settings_loader import load_settings
+from time_lag_strategy.research.coupling import (
+    WindowResult,
+    apply_clean_overnight_filter,
+    classify_direction,
+    longest_streak,
+    rolling_windows as _rolling_windows,
+    signed_hac,
+    window_dict,
+)
 from time_lag_strategy.storage.duckdb_store import MarketDataStore
-
-
-@dataclass(frozen=True)
-class WindowResult:
-    start: object
-    end: object
-    beta: float
-    p_value: float
-    ic: float
-    sample_count: int
-
-    @property
-    def direction(self) -> str:
-        return classify_direction(beta=self.beta, ic=self.ic, p_value=self.p_value)
 
 
 @dataclass(frozen=True)
@@ -138,16 +130,6 @@ def main() -> None:
     )
 
 
-def classify_direction(*, beta: float, ic: float, p_value: float) -> str:
-    if p_value > 0.05:
-        return "none"
-    if beta > 0 and ic > 0:
-        return "positive"
-    if beta < 0 and ic < 0:
-        return "negative"
-    return "none"
-
-
 def build_pair_frame(
     daily_prices: pd.DataFrame,
     *,
@@ -171,9 +153,9 @@ def build_pair_frame(
     proxy_targets = proxy.rename(
         columns={
             "session_date": "proxy_target_date",
-            "close": "proxy_target_close",
+            "open": "proxy_target_open",
         }
-    )[["proxy_target_date", "proxy_target_close"]]
+    )[["proxy_target_date", "proxy_target_open"]]
 
     records: list[dict[str, object]] = []
     foreign_dates = list(foreign_targets["foreign_target_date"])
@@ -193,7 +175,7 @@ def build_pair_frame(
         entry_close = float(event_proxy.iloc[0]["close"])
         if entry_close == 0:
             continue
-        proxy_target_close = float(proxy_by_date.loc[next_proxy, "proxy_target_close"])
+        proxy_target_open = float(proxy_by_date.loc[next_proxy, "proxy_target_open"])
         records.append(
             {
                 "event_date": event_date,
@@ -204,40 +186,13 @@ def build_pair_frame(
                     12,
                 ),
                 "proxy_target_date": next_proxy,
-                "proxy_return_t_plus_1": round((proxy_target_close / entry_close) - 1.0, 12),
+                "proxy_return_t_plus_1": round((proxy_target_open / entry_close) - 1.0, 12),
             }
         )
 
     if not records:
         return _empty_pair_frame()
     return pd.DataFrame(records).sort_values("event_date").reset_index(drop=True)
-
-
-def apply_clean_overnight_filter(frame: pd.DataFrame) -> pd.DataFrame:
-    """Keep only Mon-Thu US events with next-calendar-day Tue-Fri targets."""
-    if frame.empty:
-        return frame.copy()
-    required = {"event_date", "foreign_target_date", "proxy_target_date"}
-    missing = required - set(frame.columns)
-    if missing:
-        raise ValueError(f"clean overnight filter missing columns: {sorted(missing)}")
-
-    out = frame.copy()
-    event_dates = pd.to_datetime(out["event_date"]).dt.date
-    foreign_dates = pd.to_datetime(out["foreign_target_date"]).dt.date
-    proxy_dates = pd.to_datetime(out["proxy_target_date"]).dt.date
-    next_calendar_dates = event_dates.map(lambda item: item + timedelta(days=1))
-    event_weekdays = pd.to_datetime(event_dates).dt.weekday
-    foreign_weekdays = pd.to_datetime(foreign_dates).dt.weekday
-    proxy_weekdays = pd.to_datetime(proxy_dates).dt.weekday
-    mask = (
-        event_weekdays.between(0, 3)
-        & foreign_weekdays.between(1, 4)
-        & proxy_weekdays.between(1, 4)
-        & (foreign_dates == next_calendar_dates)
-        & (proxy_dates == next_calendar_dates)
-    )
-    return out[mask].reset_index(drop=True)
 
 
 def ensure_daily_prices_for_symbols(
@@ -351,28 +306,30 @@ def analyze_target(
     window: int,
     step: int,
 ) -> dict[str, object]:
-    full = signed_hac(frame["cause_return"], frame[target_col])
-    windows = rolling_windows(
-        frame=frame,
+    sorted_frame = frame.sort_values("event_date").reset_index(drop=True)
+    summary = _rolling_windows(
+        frame=sorted_frame,
+        cause_col="cause_return",
         target_col=target_col,
         window=window,
         step=step,
     )
+    full = signed_hac(sorted_frame["cause_return"], sorted_frame[target_col])
     return {
         "full": window_dict(full),
-        "rolling_window_count": len(windows),
+        "rolling_window_count": len(summary),
         "counts": {
-            "positive": sum(item.direction == "positive" for item in windows),
-            "negative": sum(item.direction == "negative" for item in windows),
-            "none": sum(item.direction == "none" for item in windows),
+            "positive": sum(item.direction == "positive" for item in summary),
+            "negative": sum(item.direction == "negative" for item in summary),
+            "none": sum(item.direction == "none" for item in summary),
         },
-        "longest_positive_streak": longest_streak(windows, "positive"),
-        "longest_negative_streak": longest_streak(windows, "negative"),
-        "first_positive": first_window(windows, "positive"),
-        "last_positive": last_window(windows, "positive"),
-        "first_negative": first_window(windows, "negative"),
-        "last_negative": last_window(windows, "negative"),
-        "latest_window": window_dict(windows[-1]) if windows else None,
+        "longest_positive_streak": longest_streak(summary, "positive"),
+        "longest_negative_streak": longest_streak(summary, "negative"),
+        "first_positive": first_window(summary, "positive"),
+        "last_positive": last_window(summary, "positive"),
+        "first_negative": first_window(summary, "negative"),
+        "last_negative": last_window(summary, "negative"),
+        "latest_window": window_dict(summary[-1]) if summary else None,
     }
 
 
@@ -383,66 +340,15 @@ def rolling_windows(
     window: int,
     step: int,
 ) -> list[WindowResult]:
-    rows = frame.sort_values("event_date").reset_index(drop=True)
-    out: list[WindowResult] = []
-    for start in range(0, len(rows) - window + 1, step):
-        chunk = rows.iloc[start:start + window]
-        evidence = signed_hac(chunk["cause_return"], chunk[target_col])
-        out.append(
-            WindowResult(
-                start=chunk.iloc[0]["event_date"],
-                end=chunk.iloc[-1]["event_date"],
-                beta=evidence.beta,
-                p_value=evidence.p_value,
-                ic=evidence.ic,
-                sample_count=evidence.sample_count,
-            )
-        )
-    return out
+    """Backwards-compatible wrapper used by tests and downstream tooling."""
 
-
-def signed_hac(cause: pd.Series, target: pd.Series) -> WindowResult:
-    clean = pd.DataFrame({"cause": cause, "target": target}).replace(
-        [np.inf, -np.inf],
-        np.nan,
-    ).dropna()
-    if len(clean) < 8 or clean["cause"].std() == 0 or clean["target"].std() == 0:
-        return WindowResult(None, None, 0.0, 1.0, 0.0, len(clean))
-    fitted = sm.OLS(
-        clean["target"].astype(float),
-        sm.add_constant(clean["cause"].astype(float)),
-    ).fit(cov_type="HAC", cov_kwds={"maxlags": 1})
-    beta = float(fitted.params["cause"])
-    p_value = float(fitted.pvalues["cause"])
-    ic = float(clean["cause"].corr(clean["target"]))
-    if not np.isfinite(ic):
-        ic = 0.0
-    return WindowResult(None, None, beta, p_value, ic, len(clean))
-
-
-def longest_streak(windows: list[WindowResult], direction: str) -> dict[str, object]:
-    best_start = None
-    best_end = None
-    best_len = 0
-    current_start = None
-    current_end = None
-    current_len = 0
-
-    for item in windows:
-        if item.direction == direction:
-            if current_len == 0:
-                current_start = item.start
-            current_end = item.end
-            current_len += 1
-            if current_len > best_len:
-                best_start = current_start
-                best_end = current_end
-                best_len = current_len
-        else:
-            current_start = None
-            current_end = None
-            current_len = 0
-    return {"count": best_len, "start": best_start, "end": best_end}
+    return _rolling_windows(
+        frame=frame.sort_values("event_date").reset_index(drop=True),
+        cause_col="cause_return",
+        target_col=target_col,
+        window=window,
+        step=step,
+    )
 
 
 def first_window(windows: list[WindowResult], direction: str) -> dict[str, object] | None:
@@ -457,18 +363,6 @@ def last_window(windows: list[WindowResult], direction: str) -> dict[str, object
         if item.direction == direction:
             return window_dict(item)
     return None
-
-
-def window_dict(item: WindowResult) -> dict[str, object]:
-    return {
-        "start": item.start,
-        "end": item.end,
-        "beta": item.beta,
-        "p_value": item.p_value,
-        "ic": item.ic,
-        "direction": item.direction,
-        "sample_count": item.sample_count,
-    }
 
 
 def render_markdown(
@@ -604,12 +498,12 @@ def _symbol_returns(daily_prices: pd.DataFrame, symbol: str) -> pd.DataFrame:
     prices["session_date"] = pd.to_datetime(prices["session_date"]).dt.date
     rows = prices[prices["symbol"] == symbol].copy()
     if rows.empty:
-        return pd.DataFrame(columns=["session_date", "daily_return", "close"])
+        return pd.DataFrame(columns=["session_date", "daily_return", "close", "open"])
     rows = rows.sort_values("session_date")
     rows["daily_return"] = (
         rows["close"].astype(float) / rows["open"].astype(float)
     ) - 1.0
-    return rows[["session_date", "daily_return", "close"]].dropna()
+    return rows[["session_date", "daily_return", "close", "open"]].dropna()
 
 
 def _cause_returns(
@@ -618,12 +512,7 @@ def _cause_returns(
     cause_symbol: str,
     us_symbols: list[str] | None,
 ) -> pd.DataFrame:
-    if cause_symbol != "us_basket":
-        single = _symbol_returns(daily_prices, cause_symbol)
-        return single.rename(
-            columns={"session_date": "event_date", "daily_return": "cause_return"}
-        )[["event_date", "cause_return"]]
-
+    # First calculate us_basket return as the macro benchmark
     frames = []
     for symbol in us_symbols or []:
         returns = _symbol_returns(daily_prices, symbol)
@@ -632,16 +521,30 @@ def _cause_returns(
         frames.append(
             returns.rename(columns={"daily_return": symbol})[["session_date", symbol]]
         )
-    if not frames:
-        return pd.DataFrame(columns=["event_date", "cause_return"])
-    wide = frames[0]
-    for frame in frames[1:]:
-        wide = wide.merge(frame, on="session_date", how="outer")
-    symbol_cols = [col for col in wide.columns if col != "session_date"]
-    wide["cause_return"] = wide[symbol_cols].mean(axis=1)
-    return wide.rename(columns={"session_date": "event_date"})[
-        ["event_date", "cause_return"]
-    ].dropna()
+    macro_bench = pd.DataFrame(columns=["session_date", "macro_return"])
+    if frames:
+        wide = frames[0]
+        for frame in frames[1:]:
+            wide = wide.merge(frame, on="session_date", how="outer")
+        symbol_cols = [col for col in wide.columns if col != "session_date"]
+        wide["macro_return"] = wide[symbol_cols].mean(axis=1)
+        macro_bench = wide[["session_date", "macro_return"]].dropna()
+
+    if cause_symbol != "us_basket":
+        single = _symbol_returns(daily_prices, cause_symbol)
+        raw_cause = single.rename(columns={"daily_return": "cause_return"})[["session_date", "cause_return"]]
+        
+        # Calculate residual return against macro benchmark
+        if not macro_bench.empty:
+            merged = raw_cause.merge(macro_bench, on="session_date", how="inner")
+            merged["cause_return"] = merged["cause_return"] - merged["macro_return"]
+            return merged.rename(columns={"session_date": "event_date"})[["event_date", "cause_return"]]
+        else:
+            return raw_cause.rename(columns={"session_date": "event_date"})[["event_date", "cause_return"]]
+    else:
+        return macro_bench.rename(
+            columns={"session_date": "event_date", "macro_return": "cause_return"}
+        )[["event_date", "cause_return"]]
 
 
 def _next_date(dates: list[object], event_date: object) -> object | None:

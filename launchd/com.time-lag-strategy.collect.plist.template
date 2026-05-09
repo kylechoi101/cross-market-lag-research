@@ -6,10 +6,10 @@
   <key>Label</key>
   <string>com.time-lag-strategy.collect</string>
   <key>WorkingDirectory</key>
-  <string>/Users/kylechoi/time_lag_strategy</string>
+  <string>__REPO_ROOT__</string>
   <key>ProgramArguments</key>
   <array>
-    <string>/Users/kylechoi/time_lag_strategy/.venv/bin/lag-data</string>
+    <string>__REPO_ROOT__/.venv/bin/lag-data</string>
     <string>collect-live</string>
     <string>--symbols</string>
     <string>QQQ</string>
@@ -39,8 +39,8 @@
     <integer>45</integer>
   </dict>
   <key>StandardOutPath</key>
-  <string>/Users/kylechoi/time_lag_strategy/data/logs/collect.out.log</string>
+  <string>__REPO_ROOT__/data/logs/collect.out.log</string>
   <key>StandardErrorPath</key>
-  <string>/Users/kylechoi/time_lag_strategy/data/logs/collect.err.log</string>
+  <string>__REPO_ROOT__/data/logs/collect.err.log</string>
 </dict>
 </plist>

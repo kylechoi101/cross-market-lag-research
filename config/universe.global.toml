@@ -1,0 +1,153 @@
+# Global multi-market universe for symmetric coupling research.
+#
+# Each entry is a market node with its own session window, primary index,
+# and tradable proxies (foreign-listed for native execution, US-listed for
+# overnight execution). The scanner derives directed pairs from session
+# timing - do not hand-author A->B relationships here.
+#
+# Symbols: yfinance daily OHLCV is the default research source. Foreign-
+# listed proxies use exchange suffixes (.T = TSE, .KS = KRX, .HK = HKEX,
+# .L = LSE, .DE = Xetra, .PA = Euronext, .AX = ASX, .TW = TWSE, .SS = SSE).
+
+[[markets]]
+name = "US"
+region = "Americas"
+timezone = "America/New_York"
+primary_index = "^GSPC"
+local_open = "09:30"
+local_close = "16:00"
+foreign_listed_proxies = ["UPRO", "TQQQ", "UDOW"]
+us_listed_proxies = ["SPY", "QQQ", "DIA"]
+fx_proxy = ""
+
+[[markets]]
+name = "Japan"
+region = "Asia"
+timezone = "Asia/Tokyo"
+primary_index = "^N225"
+local_open = "09:00"
+local_close = "15:00"
+foreign_listed_proxies = ["1357.T", "1568.T"]
+us_listed_proxies = ["EWJ", "DXJ"]
+fx_proxy = "JPY=X"
+
+[[markets]]
+name = "Korea"
+region = "Asia"
+timezone = "Asia/Seoul"
+primary_index = "^KS11"
+local_open = "09:00"
+local_close = "15:30"
+foreign_listed_proxies = ["122630.KS"]
+us_listed_proxies = ["EWY", "FLKR", "KORU"]
+fx_proxy = "KRW=X"
+
+[[markets]]
+name = "Taiwan"
+region = "Asia"
+timezone = "Asia/Taipei"
+primary_index = "^TWII"
+local_open = "09:00"
+local_close = "13:30"
+foreign_listed_proxies = ["00633L.TW"]
+us_listed_proxies = ["EWT"]
+fx_proxy = "TWD=X"
+
+[[markets]]
+name = "HongKong"
+region = "Asia"
+timezone = "Asia/Hong_Kong"
+primary_index = "^HSI"
+local_open = "09:30"
+local_close = "16:00"
+foreign_listed_proxies = ["2828.HK"]
+us_listed_proxies = ["FXI", "EWH"]
+fx_proxy = "HKD=X"
+
+[[markets]]
+name = "ChinaA"
+region = "Asia"
+timezone = "Asia/Shanghai"
+primary_index = "000300.SS"
+local_open = "09:30"
+local_close = "15:00"
+foreign_listed_proxies = ["510300.SS"]
+us_listed_proxies = ["ASHR", "MCHI"]
+fx_proxy = "CNH=X"
+
+[[markets]]
+name = "Australia"
+region = "Asia"
+timezone = "Australia/Sydney"
+primary_index = "^AXJO"
+local_open = "10:00"
+local_close = "16:00"
+foreign_listed_proxies = ["GEAR.AX"]
+us_listed_proxies = ["EWA"]
+fx_proxy = "AUD=X"
+
+[[markets]]
+name = "India"
+region = "Asia"
+timezone = "Asia/Kolkata"
+primary_index = "^NSEI"
+local_open = "09:15"
+local_close = "15:30"
+foreign_listed_proxies = ["NIFTYBEES.NS"]
+us_listed_proxies = ["INDA", "EPI"]
+fx_proxy = "INR=X"
+
+[[markets]]
+name = "UK"
+region = "Europe"
+timezone = "Europe/London"
+primary_index = "^FTSE"
+local_open = "08:00"
+local_close = "16:30"
+foreign_listed_proxies = ["UK2L.L"]
+us_listed_proxies = ["EWU"]
+fx_proxy = "GBP=X"
+
+[[markets]]
+name = "Germany"
+region = "Europe"
+timezone = "Europe/Berlin"
+primary_index = "^GDAXI"
+local_open = "09:00"
+local_close = "17:30"
+foreign_listed_proxies = ["LDAX.DE"]
+us_listed_proxies = ["EWG"]
+fx_proxy = "EUR=X"
+
+[[markets]]
+name = "France"
+region = "Europe"
+timezone = "Europe/Paris"
+primary_index = "^FCHI"
+local_open = "09:00"
+local_close = "17:30"
+foreign_listed_proxies = ["LVC.PA"]
+us_listed_proxies = ["EWQ"]
+fx_proxy = "EUR=X"
+
+[[markets]]
+name = "Eurozone"
+region = "Europe"
+timezone = "Europe/Berlin"
+primary_index = "^STOXX50E"
+local_open = "09:00"
+local_close = "17:30"
+foreign_listed_proxies = ["LYY8.DE"]
+us_listed_proxies = ["FEZ", "EZU"]
+fx_proxy = "EUR=X"
+
+[[markets]]
+name = "Switzerland"
+region = "Europe"
+timezone = "Europe/Zurich"
+primary_index = "^SSMI"
+local_open = "09:00"
+local_close = "17:30"
+foreign_listed_proxies = []
+us_listed_proxies = ["EWL"]
+fx_proxy = "CHF=X"
