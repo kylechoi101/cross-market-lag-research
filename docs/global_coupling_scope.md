@@ -90,7 +90,7 @@ Recommendation: **EODHD All-in-One at $80/mo** for 3 months. Worth it iff Tier
 
 ## What NOT to Spend Money On Yet
 
-- Bloomberg Terminal access for this purpose is overkill.
+- Enterprise terminal data is intentionally out of scope for the public repo.
 - Refinitiv / LSEG: $1500+/mo, no marginal value over EODHD for this use case.
 - Custom KRX market-data subscriptions for live execution: only relevant if
   Tier 3 confirms a tradable Korean-side strategy AND the existing broker

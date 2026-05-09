@@ -30,8 +30,8 @@ gates work.
 ┌─────────────┐     ┌──────────────┐     ┌──────────────┐
 │  Universe    │────▶│  Data Pool   │────▶│  Event       │
 │  (TOML)     │     │  (yfinance,  │     │  Builder     │
-│             │     │   Polygon,   │     │  (15:50 ET   │
-│             │     │   EODHD)     │     │   alignment) │
+│             │     │   GuruFocus, │     │  (15:50 ET   │
+│             │     │   paid APIs) │     │   alignment) │
 └─────────────┘     └──────────────┘     └──────┬───────┘
                                                 │
                     ┌──────────────┐     ┌──────▼───────┐
@@ -112,8 +112,8 @@ mkdir -p data/logs
 .venv/bin/python -m pytest
 ```
 
-Copy `.env.example` to `.env` and add API credentials for your data providers
-and Telegram alerts.
+Copy `.env.example` to `.env` and add optional API credentials for paid data
+providers and Telegram alerts.
 
 ### Environment Variables
 
@@ -126,6 +126,13 @@ and Telegram alerts.
 | `POLYGON_API_KEY` | No | Polygon intraday data |
 
 None are required for the research pipeline with yfinance (free).
+
+### Data Provenance
+
+This repository does not include proprietary market data. The default research
+path uses yfinance/public market data, while optional provider adapters require
+user-supplied API credentials. Generated DuckDB, Parquet, CSV, chart, and raw
+vendor files are intentionally excluded from version control.
 
 ## CLI Tools
 
@@ -220,7 +227,6 @@ time_lag_strategy/
 │   ├── settings.example.toml
 │   └── settings.global-research.toml
 ├── docs/                        # Research results and reports
-│   ├── strategy_so_far.md       # Cumulative research findings
 │   ├── global_coupling_candidates.md
 │   ├── proxy_decay_diagnostic.json
 │   └── ...
@@ -233,13 +239,13 @@ time_lag_strategy/
 │   ├── alerts/                  # Telegram integration
 │   ├── analysis/                # Anomaly detection, visualization
 │   ├── cli/                     # CLI entry points
+│   ├── data/                    # yfinance and optional API provider adapters
 │   ├── model/                   # Lead-lag and volatility models
 │   ├── pipeline/                # Orchestration, scanning, calibration
 │   ├── storage/                 # DuckDB + Parquet store
 │   ├── strategy/                # Backtesting, signals, costs, sizing
 │   └── validation/              # DSR, PBO, WRC, promotion gates
 ├── tests/                       # Test suite
-├── skeptical_assessment.md      # Independent architecture audit
 ├── data_guide.md                # Data provider comparison
 └── pyproject.toml
 ```
@@ -253,10 +259,10 @@ time_lag_strategy/
 3. **Correct negative result** — the validation suite killed every candidate
    before capital was deployed. Zero false positives, zero losses
 4. **Production-grade engineering** — frozen dataclasses, TOML-driven config,
-   multi-provider data abstraction, DuckDB + Parquet storage, 68+ tests
-5. **Intellectual honesty** — the `skeptical_assessment.md` and
-   `strategy_so_far.md` documents openly discuss limitations, failed
-   hypotheses, and structural weaknesses
+   multi-provider data abstraction, DuckDB + Parquet storage, 95 tests
+5. **Research discipline** — the project reports a negative result clearly,
+   documents validation failures, and avoids presenting an untradeable
+   statistical relationship as an executable edge
 
 ## Disclaimer
 

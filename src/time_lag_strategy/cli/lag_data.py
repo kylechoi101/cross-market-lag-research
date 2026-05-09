@@ -38,13 +38,6 @@ def main() -> None:
     collect_gurufocus.add_argument("--parquet-dir", default="data/parquet")
     collect_gurufocus.add_argument("--table", default="daily_prices")
 
-    collect_bloomberg = sub.add_parser("collect-bloomberg")
-    collect_bloomberg.add_argument("--directory", default="data/raw/bloomberg")
-    collect_bloomberg.add_argument("--pattern", default="grid1_*.xlsx")
-    collect_bloomberg.add_argument("--db", default="data/lag.duckdb")
-    collect_bloomberg.add_argument("--parquet-dir", default="data/parquet")
-    collect_bloomberg.add_argument("--table", default="daily_prices")
-
     collect_daily_yfinance = sub.add_parser("collect-daily-yfinance")
     collect_daily_yfinance.add_argument("--symbols", nargs="+", required=True)
     collect_daily_yfinance.add_argument("--period", default="max")
@@ -88,14 +81,6 @@ def main() -> None:
         store = MarketDataStore(Path(args.db), Path(args.parquet_dir))
         store.write_table(args.table, prices)
         print(f"wrote {len(prices)} GuruFocus daily rows to {args.table}")
-    elif args.command == "collect-bloomberg":
-        from time_lag_strategy.data.bloomberg_excel_provider import BloombergExcelProvider, BloombergExcelRequest
-        prices = BloombergExcelProvider().parse_files(
-            BloombergExcelRequest(directory=args.directory, pattern=args.pattern)
-        )
-        store = MarketDataStore(Path(args.db), Path(args.parquet_dir))
-        store.write_table(args.table, prices)
-        print(f"wrote {len(prices)} Bloomberg daily rows to {args.table}")
     elif args.command == "collect-daily-yfinance":
         from time_lag_strategy.data.yfinance_provider import YFinanceDailyRequest
         prices = YFinanceProvider().download_daily_prices(

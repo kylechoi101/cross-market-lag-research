@@ -15,19 +15,13 @@ __pycache__/
 build/
 dist/
 
-# Project data + logs (tracked layout, untracked content)
-data/
-!data/.gitkeep
-!data/raw/
-!data/raw/.gitkeep
-!data/raw/bloomberg/
-!data/raw/bloomberg/README.md
+# Project data + logs
+/data/
 
 # Local secrets
 .env
 
-# Stray Bloomberg drops if anyone re-introduces them at the repo root
-grid1_*.xlsx
+# Spreadsheet exports and local analysis files
 *.xlsx
 
 # Generated scan artifacts the user may regenerate locally

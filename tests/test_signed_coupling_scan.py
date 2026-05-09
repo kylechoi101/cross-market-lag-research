@@ -110,7 +110,7 @@ def test_build_pair_frame_aligns_us_t0_to_next_foreign_session_and_proxy_next_cl
     assert frame.iloc[0]["foreign_return_t_plus_1"] == round((1040 / 1010) - 1.0, 12)
     assert frame.iloc[0]["proxy_target_date"] == pd.Timestamp("2026-01-06").date()
     # Proxy return is close (event day) -> open (target day): the overnight gap.
-    # This avoids the next-day intraday fade documented in strategy_so_far.md.
+    # This avoids the next-day intraday fade found in the earlier Korea tests.
     assert frame.iloc[0]["proxy_return_t_plus_1"] == round((51 / 51) - 1.0, 12)
 
 

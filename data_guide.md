@@ -97,12 +97,12 @@ Here's what's available, ranked by value for your specific use case:
 | **Polygon (Stocks Advanced)** | Advanced | 20+ years, real-time | US stocks/ETFs | **$199** | **$160/mo** (annual) |
 | **Databento** | Pay-as-you-go | Varies by venue | US equities, futures | **~$5-20** one-time | per-GB billing |
 
-### Tier 3: Full Global Intraday (Overkill for now)
+### Tier 3: Enterprise Feeds (Out of Scope for This Repo)
 
 | Provider | Notes | Monthly |
 |---|---|---|
-| **Bloomberg Terminal** | The gold standard, but $2,000+/mo | ~$2,000 |
-| **Refinitiv/LSEG** | Enterprise-grade | ~$1,500+ |
+| **Refinitiv/LSEG** | Enterprise-grade licensed data | ~$1,500+ |
+| **FactSet / S&P Capital IQ** | Enterprise research workflows | Varies |
 
 ---
 
