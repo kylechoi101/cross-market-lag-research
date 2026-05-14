@@ -28,3 +28,6 @@ dist/
 docs/global_coupling_candidates.smoke.*
 docs/global_coupling_candidates.tier1.*
 docs/global_coupling_candidates.tier2.*
+
+# Internal / private research workspace -- never push or share
+/internal/
