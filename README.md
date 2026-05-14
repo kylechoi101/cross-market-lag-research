@@ -273,4 +273,17 @@ US-listed proxy ETFs. Use at your own risk.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+**CC BY-NC-SA 4.0** — Creative Commons Attribution-NonCommercial-ShareAlike 4.0
+International. See [LICENSE](LICENSE) for the full legal text.
+
+In plain English:
+
+- **Attribution** — credit the original author when you use this work.
+- **NonCommercial** — you may NOT use this work for commercial purposes.
+  No selling, no monetized products, no paid services built on top of it.
+- **ShareAlike** — if you remix, transform, or build upon this work, you
+  MUST distribute your contributions under the same CC BY-NC-SA 4.0 license.
+  Derivative works must remain open and non-commercial.
+
+If you want to use this work commercially, contact the author for a separate
+licensing arrangement.

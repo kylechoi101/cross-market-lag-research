@@ -6,6 +6,8 @@ build-backend = "setuptools.build_meta"
 name = "time-lag-strategy"
 version = "0.1.0"
 description = "Cross-market pre-close proxy lag strategy research and paper alerting."
+license = "CC-BY-NC-SA-4.0"
+license-files = ["LICENSE"]
 requires-python = ">=3.11"
 dependencies = [
   "duckdb>=1.0",
