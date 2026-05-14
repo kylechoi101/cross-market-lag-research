@@ -31,10 +31,21 @@
     <string>EWY</string>
     <string>KRW=X</string>
   </array>
+  <!--
+    Pre-close data collection: 15:45 ET (5 minutes before the 15:50 ET
+    paper-alert job runs). launchd interprets Hour/Minute in the host's
+    LOCAL timezone. Values assume system timezone is America/New_York.
+
+    Translate per timezone:
+      15:45 ET = 12:45 PT
+                = 14:45 CT
+                = 20:45 UTC (EDT) / 21:45 UTC (EST)
+                = 04:45 KST (next calendar day)
+  -->
   <key>StartCalendarInterval</key>
   <dict>
     <key>Hour</key>
-    <integer>12</integer>
+    <integer>15</integer>
     <key>Minute</key>
     <integer>45</integer>
   </dict>

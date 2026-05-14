@@ -16,10 +16,25 @@
     <string>--settings</string>
     <string>__REPO_ROOT__/config/settings.example.toml</string>
   </array>
+  <!--
+    Daily signal time: 15:50 ET (10 minutes before US equity close).
+
+    launchd interprets Hour/Minute below in the system's LOCAL timezone
+    (there is no UTC option in StartCalendarInterval). The values below
+    assume the host's system timezone is America/New_York.
+
+    If your host is in a different timezone, translate accordingly:
+      15:50 ET = 12:50 PT
+                = 14:50 CT
+                = 20:50 UTC (EDT) / 21:50 UTC (EST)
+                = 04:50 KST (next calendar day)
+
+    Verify with: `sudo systemsetup -gettimezone` (macOS)
+  -->
   <key>StartCalendarInterval</key>
   <dict>
     <key>Hour</key>
-    <integer>12</integer>
+    <integer>15</integer>
     <key>Minute</key>
     <integer>50</integer>
   </dict>
